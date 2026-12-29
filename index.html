@@ -5538,7 +5538,7 @@ body.dark-mode .vankhan-paper {
       border-radius:999px; padding:2px 8px; cursor:pointer;
     }
     .rel-v15-gen-chip.active { background:var(--red-son); color:#FFF9EE; border-color:var(--red-son); }
-    .rel-v15-list { max-height:260px; overflow-y:auto; }
+    .rel-v15-list { max-height:310px; overflow-y:auto; }
     .rel-v15-item {
       padding:8px 11px; border-bottom:1px solid #F1E5D0; cursor:pointer; transition:background .12s;
     }
@@ -7056,7 +7056,7 @@ window.__SHRINE_ART_URI__ = 'data:image/webp;base64,UklGRqpnAABXRUJQVlA4WAoAAAAQ
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v15.0"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v15.1"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {
@@ -10682,7 +10682,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       });
     }
 
-    function renderRelDropdown(slot) {
+    function renderRelDropdown(slot) { // [UPDATED] v15.1 Bỏ giới hạn 60 người + tìm tách từ thông minh + ưu tiên khớp họ tên + hiện Cha & Ông nội phân biệt trùng tên
       const listEl = document.getElementById('relList' + slot);
       const inp = document.getElementById('relInput' + slot);
       const clr = document.getElementById('relClear' + slot);
@@ -10693,31 +10693,46 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       const curId = (document.getElementById('rel' + slot) || {}).value || '';
       const curMem = curId ? map.get(curId) : null;
       // Nếu ô đang hiển thị đúng tên người đã chọn, cho hiện toàn bộ theo bộ lọc Đời để dễ đổi người
-      const q = (curMem && qRaw.trim() === curMem.hoTen) ? '' : relNorm_(qRaw);
+      const qNorm = (curMem && qRaw.trim() === curMem.hoTen) ? '' : relNorm_(qRaw);
+      const tokens = qNorm ? qNorm.split(/\s+/).filter(Boolean) : [];
       const genFilter = REL_UI_STATE_['gen' + slot] || 'ALL';
 
-      const sorted = [...(DB.members || [])].sort((a,b) => (a.doi - b.doi) || (a.thuTu - b.thuTu) || String(a.hoTen || '').localeCompare(String(b.hoTen || '')));
+      const sorted = [...(DB.members || [])].sort((a,b) => (Number(a.doi) - Number(b.doi)) || (Number(a.thuTu) - Number(b.thuTu)) || String(a.hoTen || '').localeCompare(String(b.hoTen || '')));
       const hits = [];
       for (let i = 0; i < sorted.length; i++) {
         const m = sorted[i];
         if (genFilter !== 'ALL' && String(m.doi) !== String(genFilter)) continue;
         const parent = m.parentId ? map.get(m.parentId) : null;
-        if (q) {
-          const hay = relNorm_(`${m.hoTen} ${parent ? parent.hoTen : ''} ${m.voChong || ''} ${m.chi || ''} ${m.namSinh || ''} ${toRomanGen(m.doi)} doi ${m.doi}`);
-          if (!hay.includes(q)) continue;
+        const grand = (parent && parent.parentId) ? map.get(parent.parentId) : null;
+        let score = 0;
+        if (tokens.length) {
+          const nameNorm = relNorm_(m.hoTen);
+          const hay = relNorm_(`${m.hoTen} ${parent ? parent.hoTen : ''} ${grand ? grand.hoTen : ''} ${m.voChong || ''} ${m.chi || ''} ${m.namSinh || ''} ${toRomanGen(m.doi)} doi ${m.doi} d${m.doi}`);
+          if (!tokens.every(tok => hay.includes(tok))) continue;
+          // Ưu tiên người có chính họ tên khớp toàn bộ từ khóa lên đầu
+          const allInName = tokens.every(tok => nameNorm.includes(tok));
+          const nameWords = nameNorm.split(/\s+/).filter(Boolean);
+          const exactWord = tokens.some(tok => nameWords.includes(tok));
+          score = allInName ? (exactWord ? 3 : 2) : (tokens.some(tok => nameNorm.includes(tok)) ? 1 : 0);
         }
-        hits.push({ m, parent });
-        if (hits.length >= 60) break;
+        hits.push({ m, parent, grand, score, order: i });
+      }
+      if (tokens.length) {
+        hits.sort((x, y) => (y.score - x.score) || (x.order - y.order));
       }
 
       if (!hits.length) {
-        listEl.innerHTML = '<div class="rel-v15-empty">Không tìm thấy thành viên phù hợp. Thử gõ tên ngắn hơn hoặc chọn "Tất cả" các đời.</div>';
+        listEl.innerHTML = '<div class="rel-v15-empty">Không tìm thấy thành viên phù hợp. Thử gõ tên ngắn hơn hoặc bấm "Tất cả" các đời.</div>';
         return;
       }
-      listEl.innerHTML = hits.map(({ m, parent }) => {
+      const countLabel = `<div style="padding:5px 11px;font-size:11.5px;color:#7A5C3E;background:#FBF6EC;border-bottom:1px solid #EFE2C8;display:flex;justify-content:space-between;"><span>Tìm thấy <b>${hits.length}</b> thành viên${genFilter !== 'ALL' ? ' (' + toRomanGen(genFilter) + ')' : ''}</span><span>Bấm để chọn</span></div>`;
+      listEl.innerHTML = countLabel + hits.map(({ m, parent, grand }) => {
         const isFem = m.gioiTinh === 'Nữ';
+        const lineageHint = parent
+          ? ('Con ' + parent.hoTen + (grand ? (' • Cháu ' + grand.hoTen) : ''))
+          : 'Thủy Tổ / Gốc';
         const sub = [
-          parent ? ('Con ' + parent.hoTen) : 'Thủy Tổ / Gốc',
+          lineageHint,
           m.voChong ? ((isFem ? 'Chồng: ' : 'Vợ: ') + m.voChong) : '',
           m.chi || '',
           m.namSinh ? ('SN ' + m.namSinh) : ''
