@@ -7056,7 +7056,7 @@ window.__SHRINE_ART_URI__ = 'data:image/webp;base64,UklGRqpnAABXRUJQVlA4WAoAAAAQ
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v15.2"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v15.3"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {
@@ -10930,8 +10930,40 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       const ab = computeTermOneWay_(a, b, pA, pB, lcaIdx);
       const ba = computeTermOneWay_(b, a, pB, pA, lcaIdx);
 
-      const spouseHintB = b.voChong ? `<div class="rel-v15-call-sub"><i class="fa-solid fa-ring" style="color:#C48E24;"></i> Phối ngẫu: <b>${esc(b.voChong)}</b></div>` : '';
-      const spouseHintA = a.voChong ? `<div class="rel-v15-call-sub"><i class="fa-solid fa-ring" style="color:#C48E24;"></i> Phối ngẫu: <b>${esc(a.voChong)}</b></div>` : '';
+      // [UPDATED] v15.3 Quy đổi cách gọi Vợ/Chồng (Chị dâu, Em dâu, Bác gái, Thím, Anh rể, Em rể...) thay chữ Phối ngẫu
+      const computeSpouseCall_ = (mainTerm, target) => {
+        const isTargetFem = target.gioiTinh === 'Nữ';
+        const t = String(mainTerm || '').trim();
+        if (!isTargetFem) {
+          const mapWife = {
+            'Cha ruột': 'Mẹ ruột', 'Ông nội': 'Bà nội', 'Cụ ông': 'Cụ bà', 'Kỵ ông': 'Kỵ bà',
+            'Con trai': 'Con dâu', 'Cháu nội (trai)': 'Cháu dâu', 'Chắt': 'Chắt dâu', 'Chút': 'Chút dâu',
+            'Anh ruột': 'Chị dâu', 'Anh họ': 'Chị dâu họ',
+            'Em trai ruột': 'Em dâu', 'Em trai họ': 'Em dâu họ',
+            'Bác trai ruột': 'Bác gái', 'Bác trai họ': 'Bác gái họ',
+            'Chú ruột': 'Thím', 'Chú họ': 'Thím họ',
+            'Cháu trai': 'Cháu dâu', 'Cháu (dưới 2 đời)': 'Cháu dâu',
+            'Ông Bác': 'Bà Bác', 'Ông Chú': 'Bà Thím',
+            'Cụ ông họ': 'Cụ bà họ', 'Chắt họ': 'Chắt dâu họ'
+          };
+          const call = mapWife[t] || (t.startsWith('Tổ tiên') ? t.replace('Tổ tiên', 'Tổ bà') : '');
+          return call ? `Gọi vợ là <b style="color:var(--red-son);">${esc(call)}</b>` : 'Vợ';
+        } else {
+          const mapHusb = {
+            'Mẹ ruột': 'Cha ruột', 'Bà nội': 'Ông nội', 'Cụ bà': 'Cụ ông', 'Kỵ bà': 'Kỵ ông',
+            'Con gái': 'Con rể', 'Cháu nội (gái)': 'Cháu rể', 'Chắt': 'Chắt rể', 'Chút': 'Chút rể',
+            'Chị ruột': 'Anh rể', 'Chị họ': 'Anh rể họ',
+            'Em gái ruột': 'Em rể', 'Em gái họ': 'Em rể họ',
+            'Cô ruột': 'Chú rể (Dượng)', 'Cô họ': 'Chú rể họ (Dượng họ)',
+            'Cháu gái': 'Cháu rể', 'Cháu (dưới 2 đời)': 'Cháu rể',
+            'Bà Cô': 'Ông Dượng', 'Cụ bà họ': 'Cụ ông họ', 'Chắt họ': 'Chắt rể họ'
+          };
+          const call = mapHusb[t] || (t.startsWith('Tổ bà') ? t.replace('Tổ bà', 'Tổ ông') : '');
+          return call ? `Gọi chồng là <b style="color:#17476B;">${esc(call)}</b>` : 'Chồng';
+        }
+      };
+      const spouseHintB = b.voChong ? `<div class="rel-v15-call-sub"><i class="fa-solid fa-ring" style="color:#C48E24;"></i> ${computeSpouseCall_(ab.term, b)}: <b>${esc(b.voChong)}</b></div>` : '';
+      const spouseHintA = a.voChong ? `<div class="rel-v15-call-sub"><i class="fa-solid fa-ring" style="color:#C48E24;"></i> ${computeSpouseCall_(ba.term, a)}: <b>${esc(a.voChong)}</b></div>` : '';
 
       const renderBranchSteps = (pathArr, targetId) => {
         const sub = pathArr.slice(lcaIdx + 1);
