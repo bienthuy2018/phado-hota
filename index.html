@@ -2,10 +2,17 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover"><!-- [UPDATED] v15.6 Chuẩn mobile không trễ chạm 300ms -->
   <title>Phả Đồ Họ Tạ (Gốc Họ Nguyễn) - Khả Lý Thượng</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Noto+Serif:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  </noscript>
   <style>
 
     :root {
@@ -5626,10 +5633,23 @@ body.dark-mode .vankhan-paper {
         contain-intrinsic-size: 92px;
       }
       .tree-viewport {
-        -webkit-overflow-scrolling: touch;
-        will-change: scroll-position;
+        touch-action: none !important;
+        overscroll-behavior: contain;
+      }
+      .node-card::after, .vtree-row::after {
+        display: none !important; /* [UPDATED] v15.6 Bỏ 206 lớp SVG nền lặp khi vuốt cây trên điện thoại */
+      }
+      .node-card {
+        contain: layout style;
+      }
+      .ltree-row {
+        contain: layout style;
       }
     }
+    /* [UPDATED] v15.6 Tăng tốc GPU 60fps khi vuốt/zoom Cây Phả Đồ trên cả điện thoại & PC */
+    #treeViewport { touch-action: none; overscroll-behavior: contain; }
+    #treeCanvas { will-change: transform; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    #treeViewport.is-dragging * { pointer-events: none !important; }
 
   </style>
   <!-- [UPDATED] PWA GitHub Pages -->
@@ -7090,7 +7110,7 @@ window.__SHRINE_ART_URI__ = './assets/art_17.webp';
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v15.5"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v15.6"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {
@@ -9962,27 +9982,85 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         zoomTree(step, e.clientX, e.clientY);
       }, { passive: false });
 
+      // [UPDATED] v15.6: Vuốt 1 ngón mượt 60fps có quán tính + Phóng to 2 ngón đúng tâm chạm (không nhảy góc)
+      let vx = 0, vy = 0, lastTX = 0, lastTY = 0, lastTTime = 0, inertiaRaf = 0;
+      let pinchMidX = 0, pinchMidY = 0, pinchPanX = 0, pinchPanY = 0;
+      const stopInertia = () => { if (inertiaRaf) { cancelAnimationFrame(inertiaRaf); inertiaRaf = 0; } };
+
       vp.addEventListener('touchstart', e => {
+        stopInertia();
         if (e.touches.length === 2) {
           drag = false;
-          pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+          vp.classList.add('is-dragging');
+          const t0 = e.touches[0], t1 = e.touches[1];
+          pinchDist = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
           pinchScale = scale;
+          const rect = vp.getBoundingClientRect();
+          pinchMidX = ((t0.clientX + t1.clientX) / 2) - rect.left;
+          pinchMidY = ((t0.clientY + t1.clientY) / 2) - rect.top;
+          pinchPanX = panX;
+          pinchPanY = panY;
         } else if (e.touches.length === 1 && !e.target.closest('button')) {
-          drag = true; sx = e.touches[0].clientX - panX; sy = e.touches[0].clientY - panY;
+          drag = true; moved = false;
+          const t = e.touches[0];
+          startX = t.clientX; startY = t.clientY;
+          sx = t.clientX - panX; sy = t.clientY - panY;
+          lastTX = t.clientX; lastTY = t.clientY; lastTTime = performance.now();
+          vx = 0; vy = 0;
         }
       }, { passive: true });
 
       vp.addEventListener('touchmove', e => {
         if (e.touches.length === 2 && pinchDist > 0) {
-          const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-          scale = Math.min(1.8, Math.max(0.32, pinchScale * (d / pinchDist)));
+          e.preventDefault();
+          const t0 = e.touches[0], t1 = e.touches[1];
+          const d = Math.hypot(t0.clientX - t1.clientX, t0.clientY - t1.clientY);
+          const newS = Math.min(2.6, Math.max(0.18, pinchScale * (d / pinchDist)));
+          const rect = vp.getBoundingClientRect();
+          const curMidX = ((t0.clientX + t1.clientX) / 2) - rect.left;
+          const curMidY = ((t0.clientY + t1.clientY) / 2) - rect.top;
+          const ratio = newS / pinchScale;
+          scale = newS;
+          panX = curMidX - (pinchMidX - pinchPanX) * ratio;
+          panY = curMidY - (pinchMidY - pinchPanY) * ratio;
           applyTransform();
         } else if (drag && e.touches.length === 1) {
-          panX = e.touches[0].clientX - sx; panY = e.touches[0].clientY - sy; applyTransform();
+          const t = e.touches[0];
+          if (!moved && Math.hypot(t.clientX - startX, t.clientY - startY) > 4) {
+            moved = true;
+            vp.classList.add('is-dragging');
+          }
+          if (moved) {
+            e.preventDefault();
+            const now = performance.now();
+            const dt = Math.max(8, now - lastTTime);
+            vx = (t.clientX - lastTX) / dt * 16;
+            vy = (t.clientY - lastTY) / dt * 16;
+            lastTX = t.clientX; lastTY = t.clientY; lastTTime = now;
+            panX = t.clientX - sx;
+            panY = t.clientY - sy;
+            applyTransform();
+          }
+        }
+      }, { passive: false });
+
+      vp.addEventListener('touchend', e => {
+        if (e.touches.length === 0) {
+          const shouldGlide = drag && moved && (Math.hypot(vx, vy) > 1.5) && (performance.now() - lastTTime < 90);
+          drag = false; pinchDist = 0;
+          vp.classList.remove('is-dragging');
+          if (shouldGlide) {
+            const step = () => {
+              panX += vx; panY += vy;
+              vx *= 0.92; vy *= 0.92;
+              applyTransform();
+              if (Math.hypot(vx, vy) > 0.35) inertiaRaf = requestAnimationFrame(step);
+              else inertiaRaf = 0;
+            };
+            inertiaRaf = requestAnimationFrame(step);
+          }
         }
       }, { passive: true });
-
-      vp.addEventListener('touchend', () => { drag = false; pinchDist = 0; });
     }
 
     // 3. ĐẦU ĐINH
@@ -10567,7 +10645,11 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         return;
       }
 
-      grid.innerHTML = list.map(m => {
+      // [UPDATED] v15.6 Phân trang nhẹ Danh bạ (24 vị đầu, bấm Xem thêm) giúp điện thoại mở & cuộn cực nhanh
+      if (typeof window._dirRenderLimit !== 'number' || hasFilter) window._dirRenderLimit = hasFilter ? 60 : 24;
+      const shownList = list.slice(0, window._dirRenderLimit);
+      const moreCount = list.length - shownList.length;
+      grid.innerHTML = shownList.map(m => {
         const isDec = isMemberDeceased(m);
         const ph = _getMemberPhone(m);
         const metaParts = [toRomanGen(m.doi), esc(m.chi || ''), esc(m.gioiTinh || '')].filter(Boolean);
@@ -10592,7 +10674,12 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
             </div>
           </div>
         </div>`;
-      }).join('');
+      }).join('') + (moreCount > 0
+        ? `<div style="grid-column:1/-1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px 0;">
+            <button type="button" class="btn-a btn-gold" onclick="window._dirRenderLimit=(window._dirRenderLimit||24)+40;renderDirectory();"><i class="fa-solid fa-angles-down"></i> Xem thêm (${Math.min(40, moreCount)} / ${moreCount} vị còn lại)</button>
+            <button type="button" class="btn-a" onclick="window._dirRenderLimit=9999;renderDirectory();">Hiện tất cả (${list.length})</button>
+          </div>`
+        : '');
     }
 
     // [UPDATED] v15.0: HỆ THỐNG TRA CỨU XƯNG HÔ THÔNG MINH (Tìm không dấu • Ghim Tôi • Sơ đồ LCA • Lịch sử)
