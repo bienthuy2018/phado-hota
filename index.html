@@ -3410,7 +3410,7 @@ header {
   }
   .bottom-nav {
     display: grid !important;
-    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important; /* [UPDATED] v15.7 Cân đều 5 mục menu dưới */
     width: 100% !important;
     left: 0 !important;
     right: 0 !important;
@@ -5651,6 +5651,33 @@ body.dark-mode .vankhan-paper {
     #treeCanvas { will-change: transform; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
     #treeViewport.is-dragging * { pointer-events: none !important; }
 
+  
+    /* [UPDATED] v15.7: Cân đều 5 mục thanh menu dưới (cả chiều ngang lẫn thẳng hàng biểu tượng) + căn giữa nút tròn trên header */
+    .bottom-nav .b-nav {
+      justify-content: center !important;
+      align-items: center !important;
+    }
+    .bottom-nav .b-nav i,
+    .bottom-nav .b-nav .incense-svg-icon {
+      height: 19px !important;
+      line-height: 19px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      flex-shrink: 0 !important;
+    }
+    .bottom-nav .b-nav .incense-svg-icon {
+      width: 19px !important;
+    }
+    .hdr-actions button,
+    .header-actions button,
+    .icon-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+
   </style>
   <!-- [UPDATED] PWA GitHub Pages -->
   <meta name="theme-color" content="#580C0C"><!-- [UPDATED] -->
@@ -7110,7 +7137,7 @@ window.__SHRINE_ART_URI__ = './assets/art_17.webp';
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v15.6"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v15.7"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {
