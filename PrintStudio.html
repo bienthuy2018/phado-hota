@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
-  <title>Xưởng In Phả Đồ Họ Tạ — Print Studio v12.9 Pro</title>
+  <title>Xưởng In Phả Đồ Họ Tạ — Print Studio v16.0.16 Pro</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif:ital,wght@0,500;0,600;0,700;0,800;0,900;1,500;1,600&display=swap" rel="stylesheet">
@@ -908,7 +908,7 @@
     #lineageTrailBar .lt-des { color: #5CF2C8; font-weight: 700; }
     #lineageTrailBar .lt-arr { color: #B88D48; font-size: 10px; }
 
-    /* [UPDATED] v14.9 Exact Metrics: Thanh nổi 2 hàng gọn gàng trên điện thoại, tắt blur nặng GPU */
+    /* [UPDATED] v16.0.16 Pro: Thanh nổi 2 hàng gọn gàng trên điện thoại, tắt blur nặng GPU */
     @media (max-width: 960px) {
       #cardQuickBar, #lineageTrailBar, .zoom-hud {
         backdrop-filter: none !important;
@@ -3712,7 +3712,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         var _tTunePre = loadBranchTune();
         var _genFS = (_tTunePre.genFontScale && Number(_tTunePre.genFontScale[n.depth])) || 1.0;
         var _nodeFS = (m && m.id && _tTunePre.nodeFontScale && Number(_tTunePre.nodeFontScale[m.id])) || 1.0;
-        var _preFontScale = Math.max(0.50, Math.min(2.2, (Number(_tTunePre.fontScale) || 1.0) * _genFS * _nodeFS));
+        var _preFontScale = Math.max(0.50, Math.min(3.50, (Number(_tTunePre.fontScale) || 1.0) * _genFS * _nodeFS));
         var padX = isSlim ? 3 : (isTight ? 4.5 : 6.5);
         var textMaxW = Math.max(12, cw - padX * 2);
         var rawName = String(m.hoTen || m.id).trim();
@@ -4700,9 +4700,10 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
             ctx.restore();
 
             // Vùng lòng phẳng an toàn bên trong khung điêu khắc (cân thoáng, không chạm chữ ĐỜI / viền vàng)
-            var _innerTop = _fy + _ch * (_cfKey === 'gold' ? 0.30 : 0.33);
-            var _innerH = _ch * (_cfKey === 'gold' ? 0.50 : 0.50);
-            var _innerW = _cw * 0.62;
+            // [UPDATED] v16.0.16: Nới rộng vùng lòng chữ thẻ Trưởng nhánh để phóng to chữ thoải mái trên thẻ dẹt
+            var _innerTop = _fy + _ch * (_cfKey === 'gold' ? 0.22 : 0.24);
+            var _innerH = _ch * 0.64;
+            var _innerW = _cw * 0.76;
             var _innerCy = _innerTop + _innerH / 2;
             var _isGoldBg = (_cfKey === 'gold');
             var _txtCol = _isGoldBg ? '#4A120A' : '#FFF4CF';
@@ -4732,7 +4733,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
             var _nFs = Math.max(12, Math.min(Math.round(_innerH * 0.72), Math.round(_innerH * 0.26 * _fScaleC)));
             ctx.font = '800 ' + _nFs + 'px ' + SERIF;
             var _nLines = wrapText(ctx, _nameC, _innerW, 3);
-            while ((_nLines.some(function(l){ return l.indexOf('…') !== -1; }) || _nLines.length > 3 || (_nLines.length * _nFs * 1.12 > _innerH * 0.72)) && _nFs > 9) {
+            while ((_nLines.some(function(l){ return l.indexOf('…') !== -1; }) || _nLines.length > 3 || (_nLines.length * _nFs * 1.08 > _innerH * 0.84)) && _nFs > 9) {
               _nFs -= 0.8;
               ctx.font = '800 ' + _nFs + 'px ' + SERIF;
               _nLines = wrapText(ctx, _nameC, _innerW, 3);
@@ -4868,7 +4869,13 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           ctx.strokeStyle = borderCol;
           ctx.lineWidth = 1.25;
           ctx.stroke();
-          ctx.font = '700 ' + (L.nameSz * (loadBranchTune().fontScale || 1.0)) + 'px ' + SERIF;
+          // [UPDATED] v16.0.16: Áp dụng đủ genFontScale & nodeFontScale cho thẻ dải ngang (isStrip)
+          var _tStrip = loadBranchTune();
+          var _sGenFS = (_tStrip.genFontScale && Number(_tStrip.genFontScale[n.depth])) || 1.0;
+          var _sNodeFS = (m && m.id && _tStrip.nodeFontScale && Number(_tStrip.nodeFontScale[m.id])) || 1.0;
+          var _stripFs = Math.max(6, Math.min(ch * 0.78, L.nameSz * Math.max(0.50, Math.min(3.50, (Number(_tStrip.fontScale) || 1.0) * _sGenFS * _sNodeFS))));
+          n._renderedFontPx = _stripFs;
+          ctx.font = '700 ' + _stripFs + 'px ' + SERIF;
           ctx.fillStyle = titleCol;
           ctx.textAlign = 'left';
           ctx.textBaseline = 'middle';
@@ -5090,16 +5097,16 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           });
         }
 
-        // [UPDATED] v14.9: Tính sẵn kích thước thật của bông sen chân thẻ theo cw/ch hiện tại để chừa khoảng an toàn tuyệt đối (0% đè chữ trên thẻ dọc & ngang)
-        var _lPadB = L.mode === 'vertical' ? Math.max(4, Math.round(cw * 0.07)) : Math.max(3, Math.round(ch * 0.04));
+        // [UPDATED] v16.0.16: Co giãn hợp lý bông sen chân thẻ trên thẻ dẹt (20mm) để chừa tối đa chiều cao cho chữ tên
+        var _lPadB = L.mode === 'vertical' ? Math.max(4, Math.round(cw * 0.07)) : Math.max(2, Math.round(ch * 0.03));
         var _lMaxH = L.mode === 'vertical'
           ? Math.max(10, Math.min(20, Math.round(Math.min(cw * 0.40, ch * 0.12))))
-          : Math.max(11, Math.min(22, Math.round(ch * 0.15)));
+          : Math.max(7, Math.min(18, Math.round(ch * 0.13)));
         var _lMaxW = L.mode === 'vertical'
           ? Math.max(12, Math.min(cw - 10, Math.round(_lMaxH * 1.55)))
-          : Math.max(14, Math.min(cw * 0.24, Math.round(_lMaxH * 1.55)));
+          : Math.max(11, Math.min(cw * 0.22, Math.round(_lMaxH * 1.55)));
         var _liveDecRes = (L.showDecLotus && deceasedLotusImg && deceasedLotusImg.naturalWidth > 0)
-          ? (_lPadB + _lMaxH + (L.mode === 'vertical' ? 8 : 5))
+          ? (_lPadB + _lMaxH + (L.mode === 'vertical' ? 7 : 2))
           : 0;
         var _livePadX = L.isSlim ? 3 : (L.isTight ? 4.5 : 6.5);
         var _liveTextMaxW = Math.max(12, cw - _livePadX * 2);
@@ -5152,16 +5159,21 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           }
           ctx.restore();
         } else {
-          // [UPDATED] v16.0.12: Áp dụng trực tiếp genFontScale (Chữ đời +) & nodeFontScale (A+) lên baseNameSz theo bề rộng/cao thực tế của thẻ
+          // [UPDATED] v16.0.16: Giải phóng hoàn toàn khoảng trống trên/dưới thẻ ngang & ưu tiên phóng to chữ TÊN trước khi thu nhỏ dòng phụ (hết kẹt 7.1pt trên thẻ 20mm)
           var _tTuneH = loadBranchTune();
           var _hGenFS = (_tTuneH.genFontScale && Number(_tTuneH.genFontScale[n.depth])) || 1.0;
           var _hNodeFS = (m && m.id && _tTuneH.nodeFontScale && Number(_tTuneH.nodeFontScale[m.id])) || 1.0;
           var _hTotalFS = Math.max(0.50, Math.min(3.50, (Number(_tTuneH.fontScale) || 1.0) * _hGenFS * _hNodeFS));
           var _hNameSz = Math.max(4.5, (L.baseNameSz || L.nameSz) * _hTotalFS);
-          var _hDetSz = Math.max(4.2, (L.baseDetSz || L.detSz) * _hTotalFS);
-          var _botLimit = y + ch - (L.botPad || 4) - _liveDecRes;
-          var _usableH = Math.max(12, _botLimit - (y + L.topReserve));
+          var _hDetScale = _hTotalFS > 1.0 ? (1.0 + (_hTotalFS - 1.0) * 0.35) : _hTotalFS;
+          var _hDetSz = Math.min(_hNameSz * 0.58, Math.max(4.0, (L.baseDetSz || L.detSz) * _hDetScale));
+          var _liveTopRes = Math.min(L.topReserve, Math.max(8.5, Math.round((bandCenterY - y) + pFs * 0.55 + 1.5)));
+          var _effBotPad = _liveDecRes > 0 ? _liveDecRes : Math.min(L.botPad || 4, Math.max(2, Math.round(ch * 0.06)));
+          var _botLimit = y + ch - _effBotPad;
+          var _usableH = Math.max(12, _botLimit - (y + _liveTopRes));
           var _maxNL = Math.max(L.maxNameLines || 4, 6);
+          var _hLH = (_hTotalFS > 1.12 || ch < 72) ? 1.06 : 1.14;
+          var _hDetGap = (_hTotalFS > 1.12 || ch < 72) ? 2.5 : 5.0;
           function _measureLiveH(ns, ds) {
             ctx.font = '700 ' + ns + 'px ' + SERIF;
             var nls = wrapText(ctx, L.displayName, _liveTextMaxW, _maxNL);
@@ -5174,21 +5186,25 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
               if (dls.some(function(l){ return l.indexOf('…') !== -1; })) ell = true;
               dCnt += dls.length;
             }
-            return { nls: nls, dCnt: dCnt, ell: ell, h: nls.length * (ns * 1.15) + (dCnt ? (6 + dCnt * (ds * 1.22)) : 0) };
+            return { nls: nls, dCnt: dCnt, ell: ell, h: nls.length * (ns * _hLH) + (dCnt ? (_hDetGap + dCnt * (ds * 1.15)) : 0) };
           }
           var _fit = _measureLiveH(_hNameSz, _hDetSz), _fg = 0;
-          while ((_fit.h > _usableH || _fit.ell) && _fg < 18 && (_hNameSz > 4.6 || _hDetSz > 4.2)) {
-            _hNameSz = Math.max(4.6, _hNameSz * 0.91);
-            _hDetSz = Math.max(4.2, _hDetSz * 0.91);
+          while ((_fit.h > _usableH || _fit.ell) && _fg < 24 && (_hNameSz > 4.6 || _hDetSz > 3.8)) {
+            if (_fit.dCnt > 0 && !_fit.ell && _hDetSz > Math.max(3.8, _hNameSz * 0.34)) {
+              _hDetSz = Math.max(3.8, _hDetSz * 0.86);
+            } else {
+              _hNameSz = Math.max(4.6, _hNameSz * 0.92);
+              _hDetSz = Math.min(_hNameSz * 0.58, Math.max(3.8, _hDetSz * 0.92));
+            }
             _fit = _measureLiveH(_hNameSz, _hDetSz);
             _fg++;
           }
           n._renderedFontPx = _hNameSz;
           _hDetSzFinal = _hDetSz;
           var nameLines = _fit.nls;
-          var lineH = _hNameSz * 1.15;
+          var lineH = _hNameSz * _hLH;
           var _blkH = _fit.h;
-          var curY = y + L.topReserve + Math.max(0, (_usableH - _blkH) * 0.46) + (Number(_tTuneH.textOffsetY) || 0);
+          var curY = y + _liveTopRes + Math.max(0, (_usableH - _blkH) * 0.46) + (Number(_tTuneH.textOffsetY) || 0);
           ctx.fillStyle = titleCol;
           ctx.font = '700 ' + _hNameSz + 'px ' + SERIF;
           for (var i = 0; i < nameLines.length; i++) {
@@ -5198,18 +5214,19 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         }
 
         // Chi tiết phụ (năm sinh/mất, giỗ, phối ngẫu khi bật Dâu–Rể)
-        if (L.details.length && curY + _hDetSzFinal + 2 < y + ch - _liveDecRes - 2) {
-          var _hDetSzDraw = Math.max(4.2, _hDetSzFinal);
-          curY += 2.5;
+        if (L.details.length && curY + _hDetSzFinal + 1 < y + ch - _liveDecRes) {
+          var _hDetSzDraw = Math.max(3.8, _hDetSzFinal);
+          var _compactDet = (ch < 72);
+          curY += _compactDet ? 1.2 : 2.5;
           ctx.strokeStyle = isPorcelain ? 'rgba(130,90,40,0.22)' : 'rgba(255,232,168,0.32)';
           ctx.lineWidth = 0.75;
           ctx.beginPath();
           ctx.moveTo(x + cw * 0.16, curY);
           ctx.lineTo(x + cw * 0.84, curY);
           ctx.stroke();
-          curY += 3.5;
+          curY += _compactDet ? 1.8 : 3.5;
 
-          var _detBotLim = y + ch - 3 - _liveDecRes;
+          var _detBotLim = y + ch - (_liveDecRes > 0 ? _liveDecRes : 2);
           for (var j = 0; j < L.details.length; j++) {
             var it = L.details[j];
             ctx.fillStyle = it.kind === 'daure' ? (isPorcelain ? '#6D4B34' : '#FFE3B0') : metaCol;

@@ -661,6 +661,200 @@
         min-height: 540px !important;
       }
     }
+
+    /* [UPDATED] v16.0.14: Hộp Không Gian Thanh Tịnh full chiều ngang trên điện thoại, không bị ép 1 nửa cột */
+    .shrine-calm-box {
+      grid-column: 1 / -1 !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+
+    /* [UPDATED] v16.0.17: Chế độ Tết 2027 (Phương án 1 — Tinh tế & Nhẹ máy, không chạm banner gốc) */
+    #tet2027PetalsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 45;
+      display: none;
+    }
+    #tet2027Fab {
+      position: fixed;
+      right: 16px;
+      bottom: 22px;
+      z-index: 880;
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #E8C56A;
+      background: linear-gradient(135deg, #8B1A1A 0%, #5C0D0D 100%);
+      color: #FFF3D1;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      box-shadow: 0 6px 18px rgba(74, 10, 10, 0.34), inset 0 1px 0 rgba(255, 232, 168, 0.35);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    #tet2027Fab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(74, 10, 10, 0.44), inset 0 1px 0 rgba(255, 232, 168, 0.5);
+    }
+    #tet2027Fab .tet-fab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FFD86B;
+      box-shadow: 0 0 8px #FFD86B;
+    }
+    @media (max-width: 768px) {
+      #tet2027Fab {
+        right: 12px;
+        bottom: 74px;
+        padding: 7px 12px;
+        font-size: 12.5px;
+      }
+    }
+    .tet2027-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: rgba(28, 7, 7, 0.68);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .tet2027-overlay.is-open {
+      display: flex;
+      animation: tetFadeIn 0.25s ease-out;
+    }
+    @keyframes tetFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .tet2027-card {
+      position: relative;
+      width: min(440px, 94vw);
+      border-radius: 16px;
+      padding: 24px 22px 20px;
+      background: radial-gradient(circle at top, #8E1B1B 0%, #5B0C0C 68%, #420707 100%);
+      border: 2px solid #E2BD62;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), inset 0 0 0 4px rgba(226, 189, 98, 0.22);
+      color: #FFF6DC;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .tet2027-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 212, 132, 0.45);
+      background: rgba(40, 5, 5, 0.45);
+      color: #FFE7A6;
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .tet2027-pill {
+      display: inline-block;
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: rgba(255, 216, 107, 0.16);
+      border: 1px solid rgba(255, 216, 107, 0.55);
+      color: #FFE08A;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .tet2027-title {
+      margin: 0 0 6px;
+      font-size: clamp(20px, 5vw, 25px);
+      font-weight: 800;
+      color: #FFE49E;
+      letter-spacing: 0.6px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+    .tet2027-sub {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: #F7D996;
+      font-weight: 600;
+    }
+    .tet2027-body {
+      margin: 0 0 18px;
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: rgba(255, 248, 224, 0.08);
+      border: 1px solid rgba(244, 212, 132, 0.28);
+      font-size: 14px;
+      line-height: 1.62;
+      color: #FFF7E4;
+    }
+    .tet2027-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+    }
+    .tet2027-btn-gold {
+      padding: 9px 18px;
+      border-radius: 9px;
+      border: 1px solid #FBE39B;
+      background: linear-gradient(180deg, #F5CF74 0%, #D39B2D 100%);
+      color: #461006;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+    }
+    .tet2027-btn-ghost {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(244, 212, 132, 0.48);
+      background: rgba(255, 244, 212, 0.08);
+      color: #FBE4AA;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .tet2027-wish-quote {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #FFE9AE;
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+    .tet2027-wish-note {
+      font-size: 12.5px;
+      color: #F2D8A2;
+      opacity: 0.92;
+    }
+    .tet2027-toggle-row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(244, 212, 132, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #F8DFAA;
+    }
+    @media print {
+      #tet2027PetalsCanvas, #tet2027Fab, .tet2027-overlay { display: none !important; }
+    }
 </style>
   <!-- [UPDATED] PWA GitHub Pages -->
   <meta name="theme-color" content="#580C0C"><!-- [UPDATED] -->
@@ -737,7 +931,7 @@
         <div>
           <div class="hd-title-stack"><!-- [UPDATED] -->
             <h1 id="hdTitle">PHẢ ĐỒ HỌ TẠ</h1>
-            <div class="hd-ver-row"><span id="hdVerBadge" class="hd-ver-badge">v16.0.13</span><!-- [UPDATED] v12.22 --><!-- [UPDATED] v12.10 --><!-- [UPDATED] v12.8 --><!-- [UPDATED] v12.7 --></div><!-- [UPDATED] v12.1 -->
+            <div class="hd-ver-row"><span id="hdVerBadge" class="hd-ver-badge">v16.0.17</span><!-- [UPDATED] v12.22 --><!-- [UPDATED] v12.10 --><!-- [UPDATED] v12.8 --><!-- [UPDATED] v12.7 --></div><!-- [UPDATED] v12.1 -->
           </div>
         </div>
       </div>
@@ -824,10 +1018,21 @@
                   <span class="shrine-slider"></span>
                 </label>
               </div>
-              <!-- [UPDATED] v16.0.9: Nút thỉnh chuông đồng thử tiếng trực tiếp -->
-              <div class="shrine-calm-row" style="justify-content:center;padding-top:4px;">
-                <button type="button" class="btn-a btn-gold" style="width:100%;min-height:32px;font-size:12.5px;font-weight:700;" onclick="ringShrineBellNow()"><i class="fa-solid fa-bell"></i> Thỉnh Chuông &amp; Mõ</button>
+              <!-- [UPDATED] v16.0.14: Nút thỉnh chuông & gắn link nhạc thiền (YouTube / MP3 / assets) -->
+              <div class="shrine-calm-row" style="justify-content:center;gap:6px;flex-wrap:wrap;padding-top:4px;">
+                <button type="button" class="btn-a btn-gold" style="flex:1 1 auto;min-height:32px;font-size:12.5px;font-weight:700;" onclick="ringShrineBellNow()"><i class="fa-solid fa-bell"></i> Thỉnh Chuông &amp; Mõ</button>
+                <button type="button" class="btn-a" style="min-height:32px;padding:4px 9px;font-size:12px;" onclick="toggleShrineZenLinkBox()" title="Dán link nhạc thiền YouTube hoặc MP3"><i class="fa-solid fa-link"></i> Link nhạc</button>
               </div>
+              <div id="shrineZenLinkBox" style="display:none;padding:7px 8px;border-radius:8px;background:rgba(255,252,242,0.92);border:1px dashed rgba(180,130,45,0.55);">
+                <input type="text" id="shrineZenUrlInput" class="input-a" style="width:100%;font-size:12px;padding:5px 8px;min-height:30px;" placeholder="Dán link YouTube, MP3 hoặc ./assets/nhac-thien.mp3">
+                <div style="display:flex;gap:5px;margin-top:6px;">
+                  <button type="button" class="btn-a btn-red" style="flex:1;min-height:28px;font-size:11.5px;padding:3px 8px;" onclick="saveShrineZenUrl()">Lưu &amp; Phát</button>
+                  <button type="button" class="btn-a" style="min-height:28px;font-size:11.5px;padding:3px 8px;" onclick="clearShrineZenUrl()">Mặc định</button>
+                </div>
+                <div id="shrineZenUrlHint" style="font-size:11px;color:var(--ink-muted);margin-top:4px;line-height:1.35;">Hỗ trợ link YouTube, link file .mp3 hoặc file <code>./assets/nhac-thien.mp3</code> trên GitHub.</div>
+              </div>
+              <audio id="shrineZenAudio" loop preload="none" style="display:none;"></audio>
+              <div id="shrineZenYtHost" style="display:none;width:100%;border-radius:8px;overflow:hidden;border:1px solid rgba(196,154,78,0.45);background:#1A0E06;"></div>
             </div>
           </div>
         </aside>
@@ -2183,7 +2388,7 @@ window.__SHRINE_ART_URI__ = './assets/art_17.webp';
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v16.0.13"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v16.0.17"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {
@@ -8760,7 +8965,56 @@ function toggleTreeLegend(forceState) {
         toast('Đã tắt tiếng chuông mõ');
       }
     }
+    // [UPDATED] v16.0.14: Hỗ trợ phát link nhạc thiền ngoài (YouTube / MP3 / Google Drive / ./assets/nhac-thien.mp3)
+    const SHRINE_ZEN_URL_KEY = 'gp_shrine_zen_url_v1';
+    function getShrineZenUrl() {
+      try { return (localStorage.getItem(SHRINE_ZEN_URL_KEY) || '').trim(); } catch (e) { return ''; }
+    }
+    function _extractYoutubeId(url) {
+      const m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+    function _normalizeAudioUrl(url) {
+      const s = String(url || '').trim();
+      const gd = s.match(/drive\.google\.com\/file\/d\/([^/?#]+)/);
+      if (gd) return 'https://drive.google.com/uc?export=download&id=' + gd[1];
+      return s;
+    }
+    function toggleShrineZenLinkBox() {
+      const box = document.getElementById('shrineZenLinkBox');
+      const inp = document.getElementById('shrineZenUrlInput');
+      if (!box) return;
+      const open = box.style.display === 'none' || !box.style.display;
+      box.style.display = open ? 'block' : 'none';
+      if (open && inp) { inp.value = getShrineZenUrl(); inp.focus(); }
+    }
+    function saveShrineZenUrl() {
+      const inp = document.getElementById('shrineZenUrlInput');
+      const url = inp ? inp.value.trim() : '';
+      try {
+        if (url) localStorage.setItem(SHRINE_ZEN_URL_KEY, url);
+        else localStorage.removeItem(SHRINE_ZEN_URL_KEY);
+      } catch (e) {}
+      const chk = document.getElementById('chkShrineZen');
+      if (chk) chk.checked = true;
+      toggleShrineZen(true);
+    }
+    function clearShrineZenUrl() {
+      try { localStorage.removeItem(SHRINE_ZEN_URL_KEY); } catch (e) {}
+      const inp = document.getElementById('shrineZenUrlInput');
+      if (inp) inp.value = '';
+      toast('Đã đưa về nhạc thiền nội bộ mặc định');
+      const chk = document.getElementById('chkShrineZen');
+      if (chk && chk.checked) toggleShrineZen(true);
+    }
+    function _stopShrineZenMedia() {
+      const au = document.getElementById('shrineZenAudio');
+      if (au) { try { au.pause(); au.currentTime = 0; au.removeAttribute('src'); au.load(); } catch (e) {} }
+      const yt = document.getElementById('shrineZenYtHost');
+      if (yt) { yt.innerHTML = ''; yt.style.display = 'none'; }
+    }
     function _stopShrineZen() {
+      _stopShrineZenMedia();
       if (_shrineZenTimer) { clearInterval(_shrineZenTimer); _shrineZenTimer = null; }
       if (_shrineZenNodes) {
         try {
@@ -8782,6 +9036,40 @@ function toggleTreeLegend(forceState) {
         toast('Đã tắt nhạc thiền');
         return;
       }
+      const customUrl = getShrineZenUrl();
+      if (customUrl) {
+        _stopShrineZen();
+        const ytId = _extractYoutubeId(customUrl);
+        if (ytId) {
+          const yt = document.getElementById('shrineZenYtHost');
+          if (yt) {
+            yt.innerHTML = `<iframe width="100%" height="84" src="https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&rel=0" title="Nhạc thiền YouTube" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen style="display:block;"></iframe>`;
+            yt.style.display = 'block';
+            toast('Đang phát nhạc thiền từ YouTube');
+            return;
+          }
+        } else {
+          const au = document.getElementById('shrineZenAudio');
+          if (au) {
+            au.src = _normalizeAudioUrl(customUrl);
+            au.volume = 0.65;
+            const p = au.play();
+            if (p && typeof p.then === 'function') {
+              p.then(() => toast('Đang phát nhạc thiền từ link đã lưu')).catch(() => {
+                toast('Không phát được link nhạc này — đang chuyển sang nhạc thiền nội bộ');
+                _stopShrineZenMedia();
+                _startBuiltInShrineZen();
+              });
+            } else {
+              toast('Đang phát nhạc thiền từ link đã lưu');
+            }
+            return;
+          }
+        }
+      }
+      _startBuiltInShrineZen();
+    }
+    function _startBuiltInShrineZen() {
       _withShrineAudio(ctx => {
         _stopShrineZen();
         const now = ctx.currentTime + 0.02;
@@ -9285,6 +9573,305 @@ Nam mô A Di Đà Phật! (3 lần)`
       </form>
     </div>
   </div>
+
+
+  <!-- [UPDATED] v16.0.17: Không khí Xuân 2027 (Phương án 1 — Tinh tế & Nhẹ máy) -->
+  <canvas id="tet2027PetalsCanvas" aria-hidden="true"></canvas>
+
+  <button type="button" id="tet2027Fab" onclick="window.Tet2027 && window.Tet2027.openWish()" title="Hái lộc lời chúc đầu năm & Bật/Tắt hiệu ứng Xuân 2027">
+    <span class="tet-fab-dot" aria-hidden="true"></span>
+    <span>🧧 Xuân 2027</span>
+  </button>
+
+  <div id="tet2027Splash" class="tet2027-overlay" role="dialog" aria-modal="true" aria-labelledby="tet2027SplashTitle" onclick="if(event.target===this && window.Tet2027) window.Tet2027.closeSplash()">
+    <div class="tet2027-card">
+      <button type="button" class="tet2027-close" onclick="window.Tet2027 && window.Tet2027.closeSplash()" aria-label="Đóng">✕</button>
+      <div class="tet2027-pill">✦ Xuân Đinh Mùi • 2027 ✦</div>
+      <h2 id="tet2027SplashTitle" class="tet2027-title">CHÚC MỪNG NĂM MỚI 2027</h2>
+      <p class="tet2027-sub">Phả Đồ Họ Tạ (Gốc Họ Nguyễn) • Khả Lý Thượng</p>
+      <div class="tet2027-body">
+        Kính chúc toàn thể các cụ, các ông bà cùng con cháu nội ngoại một năm mới <strong>An Khang Thịnh Vượng – Vạn Sự Cát Tường</strong>.<br>
+        Nguyện cầu Tổ tiên phù hộ độ trì cho gia tộc đời đời hưng thịnh, con cháu hiếu nghĩa sum vầy.
+      </div>
+      <div class="tet2027-actions">
+        <button type="button" class="tet2027-btn-gold" onclick="window.Tet2027 && window.Tet2027.closeSplash()">Vào Phả Đồ</button>
+        <button type="button" class="tet2027-btn-ghost" onclick="window.Tet2027 && window.Tet2027.disableAll()">Tắt hiệu ứng Tết</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tet2027WishModal" class="tet2027-overlay" role="dialog" aria-modal="true" aria-labelledby="tet2027WishTitle" onclick="if(event.target===this && window.Tet2027) window.Tet2027.closeWish()">
+    <div class="tet2027-card">
+      <button type="button" class="tet2027-close" onclick="window.Tet2027 && window.Tet2027.closeWish()" aria-label="Đóng">✕</button>
+      <div class="tet2027-pill">🧧 Lộc Chúc Đầu Năm 2027</div>
+      <h2 id="tet2027WishTitle" class="tet2027-title">Lời Chúc Gia Tộc Họ Tạ</h2>
+      <div class="tet2027-body">
+        <div id="tet2027WishText" class="tet2027-wish-quote"></div>
+        <div id="tet2027WishSub" class="tet2027-wish-note"></div>
+      </div>
+      <div class="tet2027-actions">
+        <button type="button" class="tet2027-btn-gold" onclick="window.Tet2027 && window.Tet2027.nextWish()">Rút lời chúc khác</button>
+        <button type="button" class="tet2027-btn-ghost" onclick="window.Tet2027 && window.Tet2027.openSplash(true)">Xem Thiệp 2027</button>
+      </div>
+      <div class="tet2027-toggle-row">
+        <span id="tet2027StatusLbl">Hiệu ứng hoa mai / đào rơi: Đang BẬT</span>
+        <button type="button" id="tet2027ToggleBtn" class="tet2027-btn-ghost" style="padding:5px 11px;font-size:12px;" onclick="window.Tet2027 && window.Tet2027.togglePetals()">Tắt</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  // [UPDATED] v16.0.17: Module Xuân 2027 (Phương án 1 — Tinh tế & Nhẹ máy, tự dừng trên tab Phả đồ)
+  (function initTet2027Module() {
+    var KEY_ENABLED = 'gp_tet2027_enabled';
+    var KEY_SEEN_DAY = 'gp_tet2027_seen_day';
+    var EXPIRY_ISO = '2027-02-24'; // Tự ẩn sau Rằm tháng Giêng Đinh Mùi 2027 nếu chưa bật thủ công
+
+    var WISHES = [
+      { q: '“Gia môn hưng thịnh, con cháu thảo hiền, bốn mùa bình an cát khánh.”', s: 'Lời chúc Xuân Đinh Mùi 2027 — Họ Tạ Khả Lý Thượng' },
+      { q: '“Tổ đức lưu quang, hậu thế xương long — Xuân mới vạn sự hanh thông.”', s: 'Kính chúc các cụ trường thọ, con cháu thành đạt' },
+      { q: '“An khang thịnh vượng, phúc lộc song toàn, nhà nhà ấm no hạnh phúc.”', s: 'Chúc mừng năm mới 2027 đến toàn thể gia tộc' },
+      { q: '“Cội nguồn bền vững, cành lá sum suê — Năm mới nhiều sức khỏe và bình an.”', s: 'Hướng về Tổ tiên, gắn kết con cháu nội ngoại' },
+      { q: '“Xuân sang đắc lộc, gia đạo thuận hòa, công danh sự nghiệp rạng rỡ.”', s: 'Chúc các gia đình chi nhánh năm mới đại cát' },
+      { q: '“Bách niên giai lão, phúc thọ khang ninh — Con cháu sum vầy đầm ấm.”', s: 'Kính chúc bậc cao niên trong họ mạnh khỏe, an vui' },
+      { q: '“Tân niên cát tường, trí sáng tâm an, học hành tấn tới, sự nghiệp vững bền.”', s: 'Gửi tặng thế hệ trẻ Họ Tạ nhân dịp đầu xuân 2027' },
+      { q: '“Đầu xuân khai phúc, vạn điều như ý — Tình thân dòng họ mãi keo sơn.”', s: 'Xuân Đinh Mùi 2027 • Tổ dân phố Khả Lý Thượng' }
+    ];
+
+    var wishIdx = Math.floor(Math.random() * WISHES.length);
+    var rafId = null;
+    var petals = [];
+    var canvas = null;
+    var ctx = null;
+
+    function getTodayStr() {
+      var d = new Date();
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function isReducedMotion() {
+      try { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+      catch (e) { return false; }
+    }
+
+    function isTetEnabled() {
+      var saved = null;
+      try { saved = localStorage.getItem(KEY_ENABLED); } catch (e) {}
+      if (saved === '0') return false;
+      if (saved === '1') return true;
+      return getTodayStr() <= EXPIRY_ISO;
+    }
+
+    function getActiveTabId() {
+      var ids = ['tab-overview', 'tab-danghuong', 'tab-history', 'tab-tree', 'tab-more'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el && (el.classList.contains('active') || getComputedStyle(el).display !== 'none')) {
+          return ids[i];
+        }
+      }
+      return 'tab-overview';
+    }
+
+    function syncToggleUI() {
+      var on = isTetEnabled();
+      var lbl = document.getElementById('tet2027StatusLbl');
+      var btn = document.getElementById('tet2027ToggleBtn');
+      if (lbl) lbl.textContent = 'Hiệu ứng hoa mai / đào rơi: ' + (on ? 'Đang BẬT' : 'Đang TẮT');
+      if (btn) btn.textContent = on ? 'Tắt' : 'Bật lại';
+    }
+
+    function renderWish() {
+      var item = WISHES[wishIdx % WISHES.length];
+      var qEl = document.getElementById('tet2027WishText');
+      var sEl = document.getElementById('tet2027WishSub');
+      if (qEl) qEl.textContent = item.q;
+      if (sEl) sEl.textContent = item.s;
+      syncToggleUI();
+    }
+
+    function stopPetals() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (canvas) canvas.style.display = 'none';
+    }
+
+    function initPetalsPool() {
+      if (!canvas) return;
+      var w = window.innerWidth || 1024;
+      var h = window.innerHeight || 768;
+      var count = w < 640 ? 11 : 16;
+      petals = [];
+      for (var i = 0; i < count; i++) {
+        var isMai = (i % 2 === 0);
+        petals.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 3.4 + Math.random() * 3.6,
+          vy: 0.42 + Math.random() * 0.55,
+          vx: -0.25 + Math.random() * 0.5,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.012 + Math.random() * 0.016,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: -0.018 + Math.random() * 0.036,
+          color: isMai ? 'rgba(247, 206, 70, 0.72)' : 'rgba(248, 174, 189, 0.68)'
+        });
+      }
+    }
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor((window.innerWidth || 1024) * dpr);
+      canvas.height = Math.floor((window.innerHeight || 768) * dpr);
+      if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function tickPetals() {
+      if (!canvas || !ctx) return;
+      var w = window.innerWidth || 1024;
+      var h = window.innerHeight || 768;
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < petals.length; i++) {
+        var p = petals[i];
+        p.sway += p.swaySpeed;
+        p.x += p.vx + Math.sin(p.sway) * 0.45;
+        p.y += p.vy;
+        p.rot += p.rotSpeed;
+        if (p.y > h + 16) {
+          p.y = -14;
+          p.x = Math.random() * w;
+        }
+        if (p.x < -20) p.x = w + 16;
+        if (p.x > w + 20) p.x = -16;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.62, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      rafId = requestAnimationFrame(tickPetals);
+    }
+
+    function syncVisibility() {
+      var tab = getActiveTabId();
+      var fab = document.getElementById('tet2027Fab');
+      var showFab = (tab === 'tab-overview' || tab === 'tab-danghuong') && (getTodayStr() <= EXPIRY_ISO || isTetEnabled());
+      if (fab) fab.style.display = showFab ? 'inline-flex' : 'none';
+
+      var shouldRunPetals = isTetEnabled() && !isReducedMotion() && !document.hidden && tab !== 'tab-tree';
+      if (shouldRunPetals) {
+        if (!canvas) {
+          canvas = document.getElementById('tet2027PetalsCanvas');
+          ctx = canvas ? canvas.getContext('2d') : null;
+          resizeCanvas();
+          initPetalsPool();
+        }
+        if (canvas) canvas.style.display = 'block';
+        if (!rafId) rafId = requestAnimationFrame(tickPetals);
+      } else {
+        stopPetals();
+      }
+    }
+
+    function openSplash(force) {
+      var el = document.getElementById('tet2027Splash');
+      if (!el) return;
+      if (!force) {
+        if (!isTetEnabled()) return;
+        try {
+          if (localStorage.getItem(KEY_SEEN_DAY) === getTodayStr()) return;
+        } catch (e) {}
+      }
+      closeWish();
+      el.classList.add('is-open');
+      try { localStorage.setItem(KEY_SEEN_DAY, getTodayStr()); } catch (e) {}
+    }
+
+    function closeSplash() {
+      var el = document.getElementById('tet2027Splash');
+      if (el) el.classList.remove('is-open');
+    }
+
+    function openWish() {
+      closeSplash();
+      renderWish();
+      var el = document.getElementById('tet2027WishModal');
+      if (el) el.classList.add('is-open');
+    }
+
+    function closeWish() {
+      var el = document.getElementById('tet2027WishModal');
+      if (el) el.classList.remove('is-open');
+    }
+
+    function nextWish() {
+      wishIdx = (wishIdx + 1) % WISHES.length;
+      renderWish();
+    }
+
+    function togglePetals() {
+      var nextVal = isTetEnabled() ? '0' : '1';
+      try { localStorage.setItem(KEY_ENABLED, nextVal); } catch (e) {}
+      syncToggleUI();
+      syncVisibility();
+    }
+
+    function disableAll() {
+      try {
+        localStorage.setItem(KEY_ENABLED, '0');
+        localStorage.setItem(KEY_SEEN_DAY, getTodayStr());
+      } catch (e) {}
+      closeSplash();
+      syncToggleUI();
+      syncVisibility();
+    }
+
+    window.Tet2027 = {
+      openSplash: openSplash,
+      closeSplash: closeSplash,
+      openWish: openWish,
+      closeWish: closeWish,
+      nextWish: nextWish,
+      togglePetals: togglePetals,
+      disableAll: disableAll,
+      syncVisibility: syncVisibility
+    };
+
+    function boot() {
+      syncVisibility();
+      setTimeout(function() { openSplash(false); }, 650);
+
+      // Tự đồng bộ mỗi khi đổi tab mà không cần sửa hàm switchTab gốc
+      if (window.MutationObserver) {
+        var obs = new MutationObserver(syncVisibility);
+        ['tab-overview', 'tab-danghuong', 'tab-history', 'tab-tree', 'tab-more'].forEach(function(id) {
+          var node = document.getElementById(id);
+          if (node) obs.observe(node, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }
+      document.addEventListener('visibilitychange', syncVisibility);
+      window.addEventListener('resize', function() {
+        if (canvas && rafId) { resizeCanvas(); }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  })();
+  </script>
 
 </body>
 </html>
