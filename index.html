@@ -416,7 +416,81 @@
         contain: layout style;
       }.ltree-row{
         contain: layout style;
-      }}#treeViewport{touch-action:none;overscroll-behavior:contain}#treeCanvas{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}#treeViewport.is-dragging *{pointer-events:none !important}.bottom-nav .b-nav{justify-content:center !important;align-items:center !important}.bottom-nav .b-nav i, .bottom-nav .b-nav .incense-svg-icon{height:19px !important;line-height:19px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important}.bottom-nav .b-nav .incense-svg-icon{width:19px !important}.hdr-actions button, .header-actions button, .icon-btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;text-align:center !important}/* [UPDATED] v15.9.1: Thứ tự lớp z-index chuẩn — đảm bảo Hộp thoại PIN, Xác nhận, Loading & Toast luôn nổi trên cùng mọi form (Ghi Sổ, Suất Đinh, Thành Viên, Dâu-Rể) */#confirmModal{z-index:1200 !important;}#pinModal{z-index:1300 !important;}#loading{z-index:1400 !important;}#toast{z-index:1500 !important;}/* [UPDATED] v16.0: Phân quyền minh bạch Ban Biên Tập & Thủ Quỹ + Nhật ký thao tác */.fin-action-only{display:none}body.edit-mode .fin-action-only,body.treasurer-mode .fin-action-only{display:inline-flex !important}body.treasurer-mode:not(.edit-mode) .bientap-only-card{display:none !important}#btnEditMode.treasurer-active{background:linear-gradient(135deg,#14532d,#166534) !important;color:#FEF3C7 !important;border-color:#E5B95C !important}.pin-role-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.pin-role-btn{border:1.5px solid #D4B475;background:#FBF3DC;color:#5A3818;border-radius:10px;padding:8px 6px;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}.pin-role-btn.active-bt{background:linear-gradient(135deg,#8B1515,#6B0F0F);color:#FCE8B2;border-color:#C99738;box-shadow:0 2px 8px rgba(139,21,21,.25)}.pin-role-btn.active-tq{background:linear-gradient(135deg,#14532d,#166534);color:#FEF3C7;border-color:#22C55E;box-shadow:0 2px 8px rgba(20,83,45,.25)}.audit-role-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}.audit-role-bt{background:#FDE8E8;color:#8B1515;border:1px solid #F5B7B1}.audit-role-tq{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}.audit-role-other{background:#F3E5C8;color:#5A3818;border:1px solid #D4B475}.audit-filter-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.audit-filter-btn{border:1px solid var(--border-wood);background:#FFFDF7;color:#5A3818;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer}.audit-filter-btn.active{background:var(--red-son);color:#FCE8B2;border-color:var(--red-son)}/* [UPDATED] v16.0.1: Cân đối 100% lưới thẻ Tiện ích cho cả Thủ Quỹ (3 thẻ full ngang) & Ban Biên Tập (6 thẻ không lẻ hàng) */body.treasurer-mode:not(.edit-mode) .more-feat-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:14px !important}body.edit-mode .more-feat-grid{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:10px !important}.more-feat-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:112px}@media(max-width:1023px){body.edit-mode .more-feat-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important}}@media(max-width:639px){body.edit-mode .more-feat-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important}body.treasurer-mode:not(.edit-mode) .more-feat-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}body.treasurer-mode:not(.edit-mode) .more-feat-card{padding:10px 6px !important;min-height:96px}body.treasurer-mode:not(.edit-mode) .more-feat-card h4{font-size:12.5px !important}body.treasurer-mode:not(.edit-mode) .more-feat-card p{font-size:11px !important}}.money-thu,.money-chi,.stat-num{font-variant-numeric:tabular-nums}/* [UPDATED] v16.0.3: Lưới 4 thẻ cân đối cho Thủ Quỹ (Quỹ Họ/KH • Đầu Đinh • Bảng Vàng • Nhật ký) */.treasurer-only-card{display:none !important}body.treasurer-mode:not(.edit-mode) .treasurer-only-card{display:flex !important}body.treasurer-mode:not(.edit-mode) .more-feat-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:12px !important}@media(max-width:767px){body.treasurer-mode:not(.edit-mode) .more-feat-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important}}/* [UPDATED] v16.0.4: Hộp gợi ý người nộp/nhận thông minh phân biệt trùng tên (Đời, Nhánh, Con cụ, Năm sinh) */.fin-person-wrap{position:relative}.fin-person-drop{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:1350;background:#FFFDF7;border:1.5px solid #C99738;border-radius:10px;box-shadow:0 10px 26px rgba(60,28,8,.22);max-height:250px;overflow-y:auto;display:none}.fin-person-item{padding:8px 10px;border-bottom:1px solid #F1E3C6;cursor:pointer;text-align:left;transition:background .12s}.fin-person-item:last-child{border-bottom:none}.fin-person-item:hover,.fin-person-item:active{background:#FBF0D4}.fpi-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:#3B1E08}.fpi-name{font-weight:700;color:#7A1818}.fpi-tag{font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:#F3E5C8;color:#6B3E12}.fpi-tag-chi{background:#E8F4FA;color:#1D4F73}.fpi-sub{font-size:11.5px;color:#6E5742;margin-top:2px;line-height:1.35}.fin-person-picked{font-size:11.5px;color:#166534;margin-top:4px;font-weight:600;display:none}</style>
+      }}#treeViewport{touch-action:none;overscroll-behavior:contain}#treeCanvas{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}#treeViewport.is-dragging *{pointer-events:none !important}.bottom-nav .b-nav{justify-content:center !important;align-items:center !important}.bottom-nav .b-nav i, .bottom-nav .b-nav .incense-svg-icon{height:19px !important;line-height:19px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important}.bottom-nav .b-nav .incense-svg-icon{width:19px !important}.hdr-actions button, .header-actions button, .icon-btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;text-align:center !important}/* [UPDATED] v15.9.1: Thứ tự lớp z-index chuẩn — đảm bảo Hộp thoại PIN, Xác nhận, Loading & Toast luôn nổi trên cùng mọi form (Ghi Sổ, Suất Đinh, Thành Viên, Dâu-Rể) */#confirmModal{z-index:1200 !important;}#pinModal{z-index:1300 !important;}#loading{z-index:1400 !important;}#toast{z-index:1500 !important;}/* [UPDATED] v16.0: Phân quyền minh bạch Ban Biên Tập & Thủ Quỹ + Nhật ký thao tác */.fin-action-only{display:none}body.edit-mode .fin-action-only,body.treasurer-mode .fin-action-only{display:inline-flex !important}body.treasurer-mode:not(.edit-mode) .bientap-only-card{display:none !important}#btnEditMode.treasurer-active{background:linear-gradient(135deg,#14532d,#166534) !important;color:#FEF3C7 !important;border-color:#E5B95C !important}.pin-role-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.pin-role-btn{border:1.5px solid #D4B475;background:#FBF3DC;color:#5A3818;border-radius:10px;padding:8px 6px;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}.pin-role-btn.active-bt{background:linear-gradient(135deg,#8B1515,#6B0F0F);color:#FCE8B2;border-color:#C99738;box-shadow:0 2px 8px rgba(139,21,21,.25)}.pin-role-btn.active-tq{background:linear-gradient(135deg,#14532d,#166534);color:#FEF3C7;border-color:#22C55E;box-shadow:0 2px 8px rgba(20,83,45,.25)}.audit-role-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}.audit-role-bt{background:#FDE8E8;color:#8B1515;border:1px solid #F5B7B1}.audit-role-tq{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}.audit-role-other{background:#F3E5C8;color:#5A3818;border:1px solid #D4B475}.audit-filter-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.audit-filter-btn{border:1px solid var(--border-wood);background:#FFFDF7;color:#5A3818;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer}.audit-filter-btn.active{background:var(--red-son);color:#FCE8B2;border-color:var(--red-son)}/* [UPDATED] v16.0.1: Cân đối 100% lưới thẻ Tiện ích cho cả Thủ Quỹ (3 thẻ full ngang) & Ban Biên Tập (6 thẻ không lẻ hàng) */body.treasurer-mode:not(.edit-mode) .more-feat-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:14px !important}body.edit-mode .more-feat-grid{grid-template-columns:repeat(6,minmax(0,1fr)) !important;gap:10px !important}.more-feat-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:112px}@media(max-width:1023px){body.edit-mode .more-feat-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important}}@media(max-width:639px){body.edit-mode .more-feat-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important}body.treasurer-mode:not(.edit-mode) .more-feat-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}body.treasurer-mode:not(.edit-mode) .more-feat-card{padding:10px 6px !important;min-height:96px}body.treasurer-mode:not(.edit-mode) .more-feat-card h4{font-size:12.5px !important}body.treasurer-mode:not(.edit-mode) .more-feat-card p{font-size:11px !important}}.money-thu,.money-chi,.stat-num{font-variant-numeric:tabular-nums}/* [UPDATED] v16.0.3: Lưới 4 thẻ cân đối cho Thủ Quỹ (Quỹ Họ/KH • Đầu Đinh • Bảng Vàng • Nhật ký) */.treasurer-only-card{display:none !important}body.treasurer-mode:not(.edit-mode) .treasurer-only-card{display:flex !important}body.treasurer-mode:not(.edit-mode) .more-feat-grid{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:12px !important}@media(max-width:767px){body.treasurer-mode:not(.edit-mode) .more-feat-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important}}/* [UPDATED] v16.0.4: Hộp gợi ý người nộp/nhận thông minh phân biệt trùng tên (Đời, Nhánh, Con cụ, Năm sinh) */.fin-person-wrap{position:relative}.fin-person-drop{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:1350;background:#FFFDF7;border:1.5px solid #C99738;border-radius:10px;box-shadow:0 10px 26px rgba(60,28,8,.22);max-height:250px;overflow-y:auto;display:none}.fin-person-item{padding:8px 10px;border-bottom:1px solid #F1E3C6;cursor:pointer;text-align:left;transition:background .12s}.fin-person-item:last-child{border-bottom:none}.fin-person-item:hover,.fin-person-item:active{background:#FBF0D4}.fpi-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:#3B1E08}.fpi-name{font-weight:700;color:#7A1818}.fpi-tag{font-size:11px;font-weight:700;padding:1px 6px;border-radius:999px;background:#F3E5C8;color:#6B3E12}.fpi-tag-chi{background:#E8F4FA;color:#1D4F73}.fpi-sub{font-size:11.5px;color:#6E5742;margin-top:2px;line-height:1.35}.fin-person-picked{font-size:11.5px;color:#166534;margin-top:4px;font-weight:600;display:none}
+    /* [UPDATED] v16.0.5 SMOOTH 60FPS TREE */
+    .ltree-stage.has-lineage-focus .node-card:not(.lineage-lit) {
+      opacity: 0.30 !important;
+      filter: none !important;
+      transition: none !important;
+    }
+    .ltree-svg.has-lineage-focus path:not(.lineage-path-lit),
+    .ltree-svg.has-lineage-focus line:not(.lineage-path-lit) {
+      opacity: 0.14 !important;
+      transition: none !important;
+    }
+    .ltree-svg path.lineage-path-lit,
+    .ltree-svg line.lineage-path-lit {
+      filter: none !important;
+      stroke: #E5A514 !important;
+      stroke-width: 4.5px !important;
+    }
+    .node-card.lineage-lit {
+      transition: none !important;
+    }
+    .ltree-row.is-dense-row .node-card::after {
+      display: none !important;
+      content: none !important;
+    }
+    .ltree-row.is-dense-row .node-card {
+      box-shadow: none !important;
+      contain: layout style paint;
+    }
+    .ltree-row.is-dense-row .node-name {
+      text-shadow: none !important;
+    }
+    .ltree-row.is-dense-row .node-card:hover {
+      transform: none !important;
+      box-shadow: 0 0 0 2px #FFE07D !important;
+    }
+    #treeViewport.is-zooming * {
+      pointer-events: none !important;
+    }
+    #ltreeSvg {
+      shape-rendering: crispEdges;
+    }
+
+    /* [UPDATED] v16.0.6: Chống cắt chữ PHẢ ĐỒ HỌ TẠ trên thanh tiêu đề điện thoại */
+    @media (max-width: 520px) {
+      .header-inner { padding: 6px 8px !important; gap: 6px !important; }
+      .brand { gap: 6px !important; min-width: 0 !important; flex: 1 1 auto !important; }
+      .brand-seal { width: 30px !important; height: 30px !important; flex-shrink: 0 !important; }
+      .hd-title-stack { min-width: 0 !important; }
+      #hdTitle {
+        font-size: clamp(13px, 3.8vw, 15.5px) !important;
+        letter-spacing: 0.1px !important;
+        line-height: 1.18 !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+      }
+      .header-actions { gap: 4px !important; flex-shrink: 0 !important; }
+      .header-actions .icon-pill,
+      .header-actions .icon-btn,
+      .header-actions button {
+        width: 30px !important;
+        height: 30px !important;
+        min-width: 30px !important;
+        font-size: 12.5px !important;
+        padding: 0 !important;
+      }
+    }
+
+    /* [UPDATED] v16.0.7: Nút chọn Mở theo đời / Trực hệ gọn đẹp trên PC & điện thoại */
+    #treeDepthSelect { min-width: 172px; font-weight: 600; color: var(--red-son); border-color: rgba(154, 107, 16, 0.55); }
+    @media (max-width: 640px) {
+      #treeChiFilter, #treeDepthSelect { flex: 1 1 46% !important; min-width: 0 !important; font-size: 12.5px !important; }
+    }
+</style>
   <!-- [UPDATED] PWA GitHub Pages -->
   <meta name="theme-color" content="#580C0C"><!-- [UPDATED] -->
 </head>
@@ -492,7 +566,7 @@
         <div>
           <div class="hd-title-stack"><!-- [UPDATED] -->
             <h1 id="hdTitle">PHẢ ĐỒ HỌ TẠ</h1>
-            <div class="hd-ver-row"><span id="hdVerBadge" class="hd-ver-badge">v12.22</span><!-- [UPDATED] v12.22 --><!-- [UPDATED] v12.10 --><!-- [UPDATED] v12.8 --><!-- [UPDATED] v12.7 --></div><!-- [UPDATED] v12.1 -->
+            <div class="hd-ver-row"><span id="hdVerBadge" class="hd-ver-badge">v16.0.7</span><!-- [UPDATED] v12.22 --><!-- [UPDATED] v12.10 --><!-- [UPDATED] v12.8 --><!-- [UPDATED] v12.7 --></div><!-- [UPDATED] v12.1 -->
           </div>
         </div>
       </div>
@@ -940,6 +1014,18 @@
             <div class="tree-search-suggest" id="treeSearchSuggest" role="listbox" aria-label="Gợi ý thành viên tìm thấy"></div>
           </div>
           <select id="treeChiFilter" class="select-a" onchange="renderActiveTree()"><option value="ALL">Tất cả Chi / Nhánh</option></select>
+          <!-- [UPDATED] v16.0.7: Bộ chọn mở từng đời / Trực hệ & đời đầu nhánh / Mở hết -->
+          <select id="treeDepthSelect" class="select-a" onchange="onTreeDepthSelectChange(this.value)" title="Chọn mở từng đời, trực hệ & đời đầu nhánh, hoặc mở hết">
+            <option value="direct">👑 Trực hệ &amp; Đời đầu nhánh</option>
+            <option value="gen:3">Mở đến Đời III</option>
+            <option value="gen:4">Mở đến Đời IV</option>
+            <option value="gen:5">Mở đến Đời V</option>
+            <option value="gen:6">Mở đến Đời VI</option>
+            <option value="gen:7">Mở đến Đời VII</option>
+            <option value="gen:8">Mở đến Đời VIII</option>
+            <option value="gen:9">Mở đến Đời IX</option>
+            <option value="all">🌳 Mở hết tất cả</option>
+          </select>
           <div class="tree-bar-legend">
             <span><i class="lg-dot" style="background:#FFC800;"></i><strong>Trực hệ</strong></span>
             <span><i class="lg-dot" style="background:#E81C1C;"></i>Nam</span>
@@ -959,11 +1045,16 @@
               <button type="button" class="tqb-btn" onclick="jumpToBranchQuick('Nhánh Cụ Trọng')">Nhánh Cụ Trọng</button>
               <button type="button" class="tqb-btn" onclick="jumpToBranchQuick('ALL')">Tất cả</button>
             </div>
-            <div class="tree-qb-group">
-              <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">Mở đến:</span>
+            <div class="tree-qb-group" id="treeDepthQuickGroup"><!-- [UPDATED] v16.0.7 -->
+              <span style="font-size:12px;font-weight:700;color:var(--ink-muted);">Mở theo đời:</span>
+              <button type="button" class="tqb-btn" onclick="expandDirectAndBranchHeads()">👑 Trực hệ &amp; đầu nhánh</button>
               <button type="button" class="tqb-btn" onclick="expandTreeToGen(3)">Đời III</button>
               <button type="button" class="tqb-btn" onclick="expandTreeToGen(4)">Đời IV</button>
               <button type="button" class="tqb-btn" onclick="expandTreeToGen(5)">Đời V</button>
+              <button type="button" class="tqb-btn" onclick="expandTreeToGen(6)">Đời VI</button>
+              <button type="button" class="tqb-btn" onclick="expandTreeToGen(7)">Đời VII</button>
+              <button type="button" class="tqb-btn" onclick="expandTreeToGen(8)">Đời VIII</button>
+              <button type="button" class="tqb-btn" onclick="expandTreeToGen(9)">Đời IX</button>
               <button type="button" class="tqb-btn" onclick="expandAll()">Mở hết</button>
               <button id="btnFocusToggle" class="tqb-btn" onclick="resetFocusMode()" title="Thu gọn nhánh khác để chữ to rõ"><i class="fa-solid fa-bullseye"></i> Tập trung</button>
             </div>
@@ -1916,7 +2007,7 @@ window.__SHRINE_ART_URI__ = './assets/art_17.webp';
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v16.0.4"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v16.0.7"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {
@@ -2997,6 +3088,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
     }
 
     function populateSelectors() {
+      if (typeof syncTreeDepthSelectOptions === 'function') syncTreeDepthSelectOptions();
       const chis = [...new Set(DB.members.map(m => m.chi).filter(Boolean))].sort();
       const chiOpts = '<option value="ALL">Tất cả Chi / Nhánh</option>' + chis.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
       ['treeChiFilter','dinhChiFilter','dirChi','dirDinhChiFilter'].forEach(id => { // [UPDATED] v12.7
@@ -3446,25 +3538,75 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
     // [UPDATED] v12.40: Nổi bật mạch huyết thống 2 chiều (Tổ tiên ngược lên + Con cháu xuôi xuống) kèm phát sáng đường nối SVG
     let _lockedLineageId = null;
 
-    function highlightLineage(memberId, fromHover) {
-      if (fromHover && _lockedLineageId) return; // Đang khóa chọn thì rê chuột không ghi đè
-      clearLineageHighlight(true);
+    // [UPDATED] v16.0.5: Debounce rê chuột + bộ nhớ đệm O(1) cho highlightLineage (chống giật lag 247 thẻ)
+    let _lineageHoverTimer = null;
+    let _lineageDomCache = null;
+    let _activeLitCards = [];
+    let _activeLitSegs = [];
+
+    function _invalidateLineageCache() {
+      _lineageDomCache = null;
+    }
+
+    function _getLineageCache() {
+      const stage = document.getElementById('ltreeStage');
+      const svg = document.getElementById('ltreeSvg');
+      if (_lineageDomCache && _lineageDomCache.stage === stage && _lineageDomCache.svg === svg && _lineageDomCache.count === (DB && DB.members ? DB.members.length : 0)) {
+        return _lineageDomCache;
+      }
       const members = (DB && DB.members) ? DB.members : [];
       const byId = new Map();
       const kidsByParent = new Map();
-      members.forEach(x => {
+      for (let i = 0; i < members.length; i++) {
+        const x = members[i];
         byId.set(x.id, x);
         if (x.parentId) {
-          if (!kidsByParent.has(x.parentId)) kidsByParent.set(x.parentId, []);
-          kidsByParent.get(x.parentId).push(x);
+          let arr = kidsByParent.get(x.parentId);
+          if (!arr) { arr = []; kidsByParent.set(x.parentId, arr); }
+          arr.push(x);
         }
-      });
+      }
+      const cardById = new Map();
+      if (stage) {
+        const cards = stage.querySelectorAll('.node-card[data-id]');
+        for (let i = 0; i < cards.length; i++) {
+          cardById.set(cards[i].getAttribute('data-id'), cards[i]);
+        }
+      }
+      const segsByPair = new Map();
+      const segsByParent = new Map();
+      if (svg) {
+        const segs = svg.querySelectorAll('path, line');
+        for (let i = 0; i < segs.length; i++) {
+          const seg = segs[i];
+          const dp = seg.getAttribute('data-parent');
+          const dc = seg.getAttribute('data-child');
+          if (dp && dc) {
+            const key = dp + '->' + dc;
+            let arr = segsByPair.get(key);
+            if (!arr) { arr = []; segsByPair.set(key, arr); }
+            arr.push(seg);
+          } else if (dp) {
+            let arr = segsByParent.get(dp);
+            if (!arr) { arr = []; segsByParent.set(dp, arr); }
+            arr.push(seg);
+          }
+        }
+      }
+      _lineageDomCache = { stage, svg, count: members.length, byId, kidsByParent, cardById, segsByPair, segsByParent };
+      return _lineageDomCache;
+    }
 
-      const start = byId.get(memberId);
+    function _applyLineageHighlightNow(memberId, fromHover) {
+      const vp = document.getElementById('treeViewport');
+      if (fromHover && (_lockedLineageId || (vp && (vp.classList.contains('is-dragging') || vp.classList.contains('is-zooming'))))) return;
+      clearLineageHighlight(true);
+      const cache = _getLineageCache();
+      const start = cache.byId.get(memberId);
       if (!start) return;
 
       const litIds = new Set([start.id]);
-      const litPairs = new Set(); // "parentId->childId"
+      const litPairs = new Set();
       const litParents = new Set();
 
       // 1) Ngược lên trên: Cha -> Ông -> Cụ -> Thủy Tổ
@@ -3472,10 +3614,10 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       let guard = 0;
       while (cur && guard < 20) {
         litIds.add(cur.id);
-        if (cur.parentId && byId.has(cur.parentId)) {
+        if (cur.parentId && cache.byId.has(cur.parentId)) {
           litPairs.add(cur.parentId + '->' + cur.id);
           litParents.add(cur.parentId);
-          cur = byId.get(cur.parentId);
+          cur = cache.byId.get(cur.parentId);
         } else {
           break;
         }
@@ -3487,8 +3629,9 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       const seen = new Set([start.id]);
       while (q.length > 0 && seen.size < 400) {
         const pid = q.shift();
-        const kids = kidsByParent.get(pid) || [];
-        kids.forEach(k => {
+        const kids = cache.kidsByParent.get(pid) || [];
+        for (let i = 0; i < kids.length; i++) {
+          const k = kids[i];
           litIds.add(k.id);
           litPairs.add(pid + '->' + k.id);
           litParents.add(pid);
@@ -3496,44 +3639,70 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
             seen.add(k.id);
             q.push(k.id);
           }
-        });
+        }
       }
 
-      const stage = document.getElementById('ltreeStage');
-      const svg = document.getElementById('ltreeSvg');
-      if (stage) stage.classList.add('has-lineage-focus');
-      if (svg) svg.classList.add('has-lineage-focus');
+      if (cache.stage) cache.stage.classList.add('has-lineage-focus');
+      if (cache.svg) cache.svg.classList.add('has-lineage-focus');
 
       litIds.forEach(id => {
-        const el = document.querySelector(`.node-card[data-id="${id}"]`);
+        const el = cache.cardById.get(id);
         if (el) {
           el.classList.add('lineage-lit');
           if (id === start.id) el.classList.add('lineage-selected');
+          _activeLitCards.push(el);
         }
       });
 
-      if (svg) {
-        svg.querySelectorAll('path, line').forEach(seg => {
-          const dp = seg.getAttribute('data-parent');
-          const dc = seg.getAttribute('data-child');
-          if (dc && dp) {
-            if (litPairs.has(dp + '->' + dc)) seg.classList.add('lineage-path-lit');
-          } else if (dp && litParents.has(dp)) {
-            // Thanh ngang & cuống dọc của cha nằm trong mạch
-            seg.classList.add('lineage-path-lit');
+      litPairs.forEach(pairKey => {
+        const arr = cache.segsByPair.get(pairKey);
+        if (arr) {
+          for (let i = 0; i < arr.length; i++) {
+            arr[i].classList.add('lineage-path-lit');
+            _activeLitSegs.push(arr[i]);
           }
-        });
+        }
+      });
+      litParents.forEach(pid => {
+        const arr = cache.segsByParent.get(pid);
+        if (arr) {
+          for (let i = 0; i < arr.length; i++) {
+            arr[i].classList.add('lineage-path-lit');
+            _activeLitSegs.push(arr[i]);
+          }
+        }
+      });
+    }
+
+    function highlightLineage(memberId, fromHover) {
+      if (_lineageHoverTimer) { clearTimeout(_lineageHoverTimer); _lineageHoverTimer = null; }
+      if (fromHover) {
+        const vp = document.getElementById('treeViewport');
+        if (_lockedLineageId || (vp && (vp.classList.contains('is-dragging') || vp.classList.contains('is-zooming')))) return;
+        _lineageHoverTimer = setTimeout(() => {
+          _lineageHoverTimer = null;
+          _applyLineageHighlightNow(memberId, true);
+        }, 160);
+        return;
       }
+      _applyLineageHighlightNow(memberId, false);
     }
 
     function clearLineageHighlight(keepLock) {
+      if (_lineageHoverTimer) { clearTimeout(_lineageHoverTimer); _lineageHoverTimer = null; }
       if (!keepLock) _lockedLineageId = null;
       const stage = document.getElementById('ltreeStage');
       const svg = document.getElementById('ltreeSvg');
       if (stage) stage.classList.remove('has-lineage-focus');
       if (svg) svg.classList.remove('has-lineage-focus');
-      document.querySelectorAll('.node-card.lineage-lit').forEach(el => el.classList.remove('lineage-lit', 'lineage-selected'));
-      document.querySelectorAll('.lineage-path-lit').forEach(el => el.classList.remove('lineage-path-lit'));
+      for (let i = 0; i < _activeLitCards.length; i++) {
+        _activeLitCards[i].classList.remove('lineage-lit', 'lineage-selected');
+      }
+      _activeLitCards.length = 0;
+      for (let i = 0; i < _activeLitSegs.length; i++) {
+        _activeLitSegs[i].classList.remove('lineage-path-lit');
+      }
+      _activeLitSegs.length = 0;
     }
 
     // Bấm vào ô thẻ trên cây: khóa nổi bật mạch huyết thống 2 chiều (bấm lại cùng ô hoặc nền trống để tắt)
@@ -3564,13 +3733,24 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       }
     }
 
+    // [UPDATED] v16.0.7: Mở chính xác đến Đời N cho cả Trên→Dưới, Rẽ dọc và Sổ dọc
     function expandTreeToGen(maxDoi) {
+      focusMode = false;
       collapsed.clear();
+      vCollapsed.clear();
       (DB.members || []).forEach(m => {
-        if (Number(m.doi) >= maxDoi) collapsed.add(m.id);
+        if ((Number(m.doi) || 0) >= maxDoi) {
+          collapsed.add(m.id);
+          vCollapsed.add(m.id);
+        }
       });
+      const sel = document.getElementById('treeDepthSelect');
+      if (sel) {
+        const v = 'gen:' + maxDoi;
+        if ([...sel.options].some(o => o.value === v)) sel.value = v;
+      }
       renderActiveTree();
-      if (treeViewMode === 'chart') setTimeout(resetTreeView, 60);
+      if (treeViewMode === 'chart' || treeViewMode === 'leftright') setTimeout(resetTreeView, 60);
     }
 
     function renderOverview() {
@@ -3859,32 +4039,65 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
     }
 
     // 2. PHẢ ĐỒ 2 CHẾ ĐỘ: SƠ ĐỒ TẬP TRUNG THEO NHÁNH (PC) + SỔ PHẢ DỌC (MOBILE & 300+ NGƯỜI)
-    function initDefaultTreeStates() {
+    // [UPDATED] v16.0.7: Mặc định mở Trực hệ & Đời đầu các nhánh để tải siêu nhanh, kèm đồng bộ chọn từng đời
+    function _applyDirectAndBranchHeadsState() {
       collapsed.clear();
       vCollapsed.clear();
-      const hasGoldD3 = DB.members.some(m => Number(m.doi) === 3 && m.mauThe === 'Vang');
-      const hasGoldD4 = DB.members.some(m => Number(m.doi) === 4 && m.mauThe === 'Vang');
-      DB.members.forEach(m => {
+      const members = (DB && DB.members) ? DB.members : [];
+      members.forEach(m => {
         const d = Number(m.doi) || 0;
-        if (d >= 5) {
+        // Giữ mở Cụ Tổ -> Đời I -> Đời II (hiện đủ Đời đầu các nhánh ở Đời III) + xuyên suốt mạch Trực hệ (thẻ vàng)
+        if (d >= 3 && m.mauThe !== 'Vang') {
           collapsed.add(m.id);
           vCollapsed.add(m.id);
-        } else if (d === 4) {
-          if (hasGoldD4 && m.mauThe !== 'Vang') {
-            collapsed.add(m.id);
-            vCollapsed.add(m.id);
-          } else if (!hasGoldD4) {
-            collapsed.add(m.id);
-          }
-        } else if (d === 3) {
-          if (hasGoldD3 && m.mauThe !== 'Vang') {
-            collapsed.add(m.id);
-            vCollapsed.add(m.id);
-          } else if (!hasGoldD3) {
-            collapsed.add(m.id);
-          }
         }
       });
+    }
+
+    function initDefaultTreeStates() {
+      _applyDirectAndBranchHeadsState();
+      syncTreeDepthSelectOptions('direct');
+    }
+
+    function syncTreeDepthSelectOptions(forceVal) {
+      const sel = document.getElementById('treeDepthSelect');
+      if (!sel) return;
+      const prevVal = forceVal || sel.value || 'direct';
+      const members = (DB && DB.members) ? DB.members : [];
+      let maxDoi = 0;
+      for (let i = 0; i < members.length; i++) {
+        const d = Number(members[i].doi) || 0;
+        if (d > maxDoi) maxDoi = d;
+      }
+      const topDoi = Math.max(6, maxDoi);
+      let opts = '<option value="direct">👑 Trực hệ &amp; Đời đầu nhánh</option>';
+      for (let d = 3; d <= topDoi; d++) {
+        opts += `<option value="gen:${d}">Mở đến Đời ${toRomanGen(d)}</option>`;
+      }
+      opts += '<option value="all">🌳 Mở hết tất cả</option>';
+      sel.innerHTML = opts;
+      if ([...sel.options].some(o => o.value === prevVal)) sel.value = prevVal;
+      else sel.value = 'direct';
+    }
+
+    function expandDirectAndBranchHeads() {
+      focusMode = true;
+      _applyDirectAndBranchHeadsState();
+      const sel = document.getElementById('treeDepthSelect');
+      if (sel) sel.value = 'direct';
+      renderActiveTree();
+      if (treeViewMode === 'chart' || treeViewMode === 'leftright') setTimeout(resetTreeView, 60);
+    }
+
+    function onTreeDepthSelectChange(val) {
+      if (!val || val === 'direct') {
+        expandDirectAndBranchHeads();
+      } else if (val === 'all') {
+        expandAll();
+      } else if (val.indexOf('gen:') === 0) {
+        const d = parseInt(val.slice(4), 10);
+        if (!isNaN(d) && d >= 1) expandTreeToGen(d);
+      }
     }
 
     function applyTreeViewModeUI(silent) {
@@ -3987,8 +4200,10 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       focusMode = false;
       collapsed.clear();
       vCollapsed.clear();
+      const sel = document.getElementById('treeDepthSelect');
+      if (sel) sel.value = 'all';
       renderActiveTree();
-      if (treeViewMode === 'chart') setTimeout(resetTreeView, 50);
+      if (treeViewMode === 'chart' || treeViewMode === 'leftright') setTimeout(resetTreeView, 50);
     }
 
     function countDescendants(id, childrenMap, seen = new Set()) {
@@ -4438,6 +4653,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         });
       });
       svg.innerHTML = paths.join('');
+      if (typeof _invalidateLineageCache === 'function') _invalidateLineageCache();
     }
 
     // [UPDATED] v12.52: Đẩy từng cụm con nằm ngay dưới chân cha (hạn chế dây nối chạy ngang chéo dài)
@@ -4481,8 +4697,14 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         kids.forEach(k => { if (k && k.id) parentOf.set(k.id, pid); });
       });
 
-      // Reset transform cũ trước khi đo
-      stage.querySelectorAll('.ltree-node-wrap').forEach(w => { w.style.transform = ''; });
+      // [UPDATED] v16.0.5: Lập chỉ mục wrapById 1 lần O(N) thay vì querySelector lặp lại
+      const allWraps = stage.querySelectorAll('.ltree-node-wrap');
+      const wrapById = new Map();
+      for (let i = 0; i < allWraps.length; i++) {
+        allWraps[i].style.transform = '';
+        const wid0 = allWraps[i].getAttribute('data-wrap-id');
+        if (wid0) wrapById.set(wid0, allWraps[i]);
+      }
       syncTreeAlignButtons();
       const alignMode = getTreeAlignMode();
       if (alignMode === 'center') return;
@@ -4509,7 +4731,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           const pid = parentOf.get(wid);
           let targetCenter = curCenter;
           if (pid && renderedIds.has(pid)) {
-            const pEl = stage.querySelector(`.ltree-node-wrap[data-wrap-id="${CSS.escape(pid)}"]`);
+            const pEl = wrapById.get(pid);
             if (pEl) {
               const pr = pEl.getBoundingClientRect();
               targetCenter = (pr.left + pr.width / 2 - sr.left) / s;
@@ -4598,15 +4820,21 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         '#4338CA'  // Chàm tím
       ];
 
-      // [UPDATED] v12.54: Nhóm cụm Cha -> Con theo đúng chỉ số hàng DOM (.ltree-row) thay vì Math.round(py/60)
+      // [UPDATED] v16.0.5: Lập chỉ mục O(N) wrapById & cardById thay vì 500+ lần querySelector
       const _allRowsList = Array.from(stage.querySelectorAll('.ltree-row'));
+      const _wrapById = new Map();
+      const _allWrapEls = stage.querySelectorAll('.ltree-node-wrap[data-wrap-id]');
+      for (let i = 0; i < _allWrapEls.length; i++) _wrapById.set(_allWrapEls[i].getAttribute('data-wrap-id'), _allWrapEls[i]);
+      const _cardById = new Map();
+      const _allCardEls = stage.querySelectorAll('.node-card[data-id]');
+      for (let i = 0; i < _allCardEls.length; i++) _cardById.set(_allCardEls[i].getAttribute('data-id'), _allCardEls[i]);
       const bundles = [];
       renderedIds.forEach(pid => {
         if (collapsed.has(pid)) return;
         const kids = (map.get(pid) || []).filter(k => renderedIds.has(k.id));
         if (!kids.length) return;
 
-        const pWrap = stage.querySelector(`.ltree-node-wrap[data-wrap-id="${CSS.escape(pid)}"]`);
+        const pWrap = _wrapById.get(pid);
         if (!pWrap) return;
         const pRect = pWrap.getBoundingClientRect();
         const px = (pRect.left + pRect.width / 2 - stageRect.left) / s;
@@ -4614,7 +4842,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
 
         const kidPts = [];
         kids.forEach(k => {
-          const kCard = stage.querySelector(`.node-card[data-id="${CSS.escape(k.id)}"]`);
+          const kCard = _cardById.get(k.id);
           if (!kCard) return;
           const kRect = kCard.getBoundingClientRect();
           kidPts.push({
@@ -4842,10 +5070,34 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         drag = false; moved = false;
         vp.classList.remove('is-dragging');
       });
+      // [UPDATED] v16.0.5: Chặn hover khi đang cuộn zoom & cache khung viewport chống reflow
+      let _wheelZoomTimer = null;
+      let _cachedVpRect = null;
       vp.addEventListener('wheel', e => {
         e.preventDefault();
+        if (!_wheelZoomTimer) {
+          vp.classList.add('is-zooming');
+          _cachedVpRect = vp.getBoundingClientRect();
+          if (typeof _lineageHoverTimer !== 'undefined' && _lineageHoverTimer) { clearTimeout(_lineageHoverTimer); _lineageHoverTimer = null; }
+        } else {
+          clearTimeout(_wheelZoomTimer);
+        }
+        _wheelZoomTimer = setTimeout(() => {
+          _wheelZoomTimer = null;
+          _cachedVpRect = null;
+          vp.classList.remove('is-zooming');
+        }, 180);
         const step = e.deltaY < 0 ? Math.max(0.08, scale * 0.14) : -Math.max(0.08, scale * 0.14);
-        zoomTree(step, e.clientX, e.clientY);
+        const oldS = scale;
+        const newS = Math.min(3.5, Math.max(0.14, +(oldS + step).toFixed(3)));
+        if (newS === oldS) return;
+        const rect = _cachedVpRect || vp.getBoundingClientRect();
+        const cx = e.clientX - rect.left;
+        const cy = e.clientY - rect.top;
+        panX = cx - (cx - panX) * (newS / oldS);
+        panY = cy - (cy - panY) * (newS / oldS);
+        scale = newS;
+        applyTransform();
       }, { passive: false });
 
       // [UPDATED] v15.6: Vuốt 1 ngón mượt 60fps có quán tính + Phóng to 2 ngón đúng tâm chạm (không nhảy góc)
@@ -7054,33 +7306,63 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       if (wMo) wMo.style.display = isAlive ? 'none' : '';
     }
 
+    // [UPDATED] v16.0.7: Lưu thành viên cập nhật tức thì vào bộ nhớ đệm (không gọi loadAll tải lại cả 9 bảng & không mất vị trí đang xem)
     function submitMember(e) {
       e.preventDefault();
       requirePin('BIENTAP', pin => {
-        showLoad(true, 'Đang ghi vào Phả Đồ...');
-        google.script.run.withSuccessHandler(r => {
-          showLoad(false);
-          if (r && r.success) { setRolePin('BIENTAP', pin); closeModal('memberModal'); toast(r.message); loadAll(); }
-          else { if (r && r.error && (r.error.includes('PIN') || r.error.includes('hết hạn'))) clearRolePin('BIENTAP'); toast(r ? r.error : 'Lỗi lưu!'); }
-        }).withFailureHandler(err => { showLoad(false); toast('Lỗi: ' + err.message); })
-        .saveMember({
+        const payload = {
           isEdit: document.getElementById('fIsEdit').value === '1',
           id: document.getElementById('fId').value.trim(),
           parentId: document.getElementById('fParent').value,
-          doi: document.getElementById('fDoi').value,
-          chi: document.getElementById('fChi').value.trim(),
-          thuTu: document.getElementById('fThuTu').value,
+          doi: Number(document.getElementById('fDoi').value) || 0,
+          chi: document.getElementById('fChi').value.trim() || 'Chi Bắc Giang',
+          thuTu: Number(document.getElementById('fThuTu').value) || 1,
           hoTen: document.getElementById('fHoTen').value.trim(),
-          gioiTinh: document.getElementById('fSex').value,
-          mauThe: document.getElementById('fMau').value,
+          gioiTinh: document.getElementById('fSex').value || 'Nam',
+          mauThe: document.getElementById('fMau').value || '',
           voChong: document.getElementById('fSpouse').value.trim(),
-          trangThai: document.getElementById('fStatus').value,
+          trangThai: document.getElementById('fStatus').value || 'Còn sống',
           namSinh: document.getElementById('fBirth').value.trim(),
           ngayGio: document.getElementById('fStatus').value === 'Còn sống' ? '' : document.getElementById('fGio').value.trim(),
           moPhan: document.getElementById('fStatus').value === 'Còn sống' ? '' : document.getElementById('fMoPhan').value.trim(),
           anhUrl: '',
           tieuSu: document.getElementById('fNote').value.trim()
-        }, pin);
+        };
+        showLoad(true, 'Đang ghi vào Phả Đồ...');
+        google.script.run.withSuccessHandler(r => {
+          showLoad(false);
+          if (r && r.success) {
+            setRolePin('BIENTAP', pin);
+            closeModal('memberModal');
+            toast(r.message);
+            const parsedId = payload.id || (r.message && (r.message.match(/\(([^()]+)\)\s*vào Phả Đồ/i) || [])[1]) || '';
+            if (parsedId && DB && Array.isArray(DB.members)) {
+              const finalMau = payload.mauThe || (payload.doi === 0 ? 'To' : (payload.gioiTinh === 'Nữ' ? 'Xanh' : 'Do'));
+              const rec = {
+                id: parsedId, parentId: payload.parentId, doi: payload.doi, chi: payload.chi,
+                thuTu: payload.thuTu, hoTen: payload.hoTen, gioiTinh: payload.gioiTinh,
+                voChong: payload.voChong, namSinh: payload.namSinh, ngayGio: payload.ngayGio,
+                trangThai: payload.trangThai, moPhan: payload.moPhan, tieuSu: payload.tieuSu,
+                anhUrl: payload.anhUrl, mauThe: finalMau
+              };
+              const idx = DB.members.findIndex(x => x.id === parsedId);
+              if (idx >= 0) DB.members[idx] = rec;
+              else DB.members.push(rec);
+              if (rec.parentId) { collapsed.delete(rec.parentId); vCollapsed.delete(rec.parentId); }
+              try { saveDbCache_(getSavedFamilyCode(), DB); } catch (e2) {}
+              TAB_DIRTY_.history = true; TAB_DIRTY_.danghuong = true; TAB_DIRTY_.more = true;
+              renderOverview();
+              populateSelectors();
+              renderActiveTree();
+            } else {
+              loadAll();
+            }
+          } else {
+            if (r && r.error && (r.error.includes('PIN') || r.error.includes('hết hạn'))) clearRolePin('BIENTAP');
+            toast(r ? r.error : 'Lỗi lưu!');
+          }
+        }).withFailureHandler(err => { showLoad(false); toast('Lỗi: ' + err.message); })
+        .saveMember(payload, pin);
       });
     }
 
