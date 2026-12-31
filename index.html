@@ -416,7 +416,7 @@
         contain: layout style;
       }.ltree-row{
         contain: layout style;
-      }}#treeViewport{touch-action:none;overscroll-behavior:contain}#treeCanvas{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}#treeViewport.is-dragging *{pointer-events:none !important}.bottom-nav .b-nav{justify-content:center !important;align-items:center !important}.bottom-nav .b-nav i, .bottom-nav .b-nav .incense-svg-icon{height:19px !important;line-height:19px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important}.bottom-nav .b-nav .incense-svg-icon{width:19px !important}.hdr-actions button, .header-actions button, .icon-btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;text-align:center !important}</style>
+      }}#treeViewport{touch-action:none;overscroll-behavior:contain}#treeCanvas{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}#treeViewport.is-dragging *{pointer-events:none !important}.bottom-nav .b-nav{justify-content:center !important;align-items:center !important}.bottom-nav .b-nav i, .bottom-nav .b-nav .incense-svg-icon{height:19px !important;line-height:19px !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;flex-shrink:0 !important}.bottom-nav .b-nav .incense-svg-icon{width:19px !important}.hdr-actions button, .header-actions button, .icon-btn{display:inline-flex !important;align-items:center !important;justify-content:center !important;text-align:center !important}/* [UPDATED] v15.9.1: Thứ tự lớp z-index chuẩn — đảm bảo Hộp thoại PIN, Xác nhận, Loading & Toast luôn nổi trên cùng mọi form (Ghi Sổ, Suất Đinh, Thành Viên, Dâu-Rể) */#confirmModal{z-index:1200 !important;}#pinModal{z-index:1300 !important;}#loading{z-index:1400 !important;}#toast{z-index:1500 !important;}/* [UPDATED] v16.0: Phân quyền minh bạch Ban Biên Tập & Thủ Quỹ + Nhật ký thao tác */.fin-action-only{display:none}body.edit-mode .fin-action-only,body.treasurer-mode .fin-action-only{display:inline-flex !important}body.treasurer-mode:not(.edit-mode) .bientap-only-card{display:none !important}#btnEditMode.treasurer-active{background:linear-gradient(135deg,#14532d,#166534) !important;color:#FEF3C7 !important;border-color:#E5B95C !important}.pin-role-switch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.pin-role-btn{border:1.5px solid #D4B475;background:#FBF3DC;color:#5A3818;border-radius:10px;padding:8px 6px;font-size:12.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .15s}.pin-role-btn.active-bt{background:linear-gradient(135deg,#8B1515,#6B0F0F);color:#FCE8B2;border-color:#C99738;box-shadow:0 2px 8px rgba(139,21,21,.25)}.pin-role-btn.active-tq{background:linear-gradient(135deg,#14532d,#166534);color:#FEF3C7;border-color:#22C55E;box-shadow:0 2px 8px rgba(20,83,45,.25)}.audit-role-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}.audit-role-bt{background:#FDE8E8;color:#8B1515;border:1px solid #F5B7B1}.audit-role-tq{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}.audit-role-other{background:#F3E5C8;color:#5A3818;border:1px solid #D4B475}.audit-filter-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}.audit-filter-btn{border:1px solid var(--border-wood);background:#FFFDF7;color:#5A3818;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600;cursor:pointer}.audit-filter-btn.active{background:var(--red-son);color:#FCE8B2;border-color:var(--red-son)}</style>
   <!-- [UPDATED] PWA GitHub Pages -->
   <meta name="theme-color" content="#580C0C"><!-- [UPDATED] -->
 </head>
@@ -1054,31 +1054,51 @@
 
     <!-- 5. TIỆN ÍCH (CHỈ BAN BIÊN TẬP) [UPDATED] v12.7 -->
     <section id="tab-more" class="tab-pane">
-      <div id="moreEditorGateBanner" class="more-editor-gate" style="display:none;">
+      <div id="moreEditorGateBanner" class="more-editor-gate" style="display:none;"><!-- [UPDATED] v16.0 Cổng đăng nhập 2 vai trò minh bạch -->
         <div style="font-size:32px;color:var(--red-son);margin-bottom:8px;"><i class="fa-solid fa-shield-halved"></i></div>
-        <h3 style="font-family:'Noto Serif',serif;color:var(--red-son);margin:0 0 8px;">Khu Vực Dành Riêng Cho Ban Biên Tập</h3>
-        <p style="font-size:13.5px;color:var(--ink-muted);line-height:1.55;margin:0 0 14px;">Quỹ khuyến học, Quỹ đầu đinh, công cụ xuất sổ và Cài đặt quản trị chỉ dành cho thành viên Ban Biên Tập có mã PIN.</p>
-        <button type="button" class="btn-a btn-red" onclick="goTab('more')"><i class="fa-solid fa-key"></i> Nhập PIN Ban Biên Tập</button>
+        <h3 style="font-family:'Noto Serif',serif;color:var(--red-son);margin:0 0 8px;">Khu Vực Quản Trị (Ban Biên Tập &amp; Thủ Quỹ)</h3>
+        <p style="font-size:13.5px;color:var(--ink-muted);line-height:1.55;margin:0 0 14px;">Chọn vai trò và nhập mã PIN: <b>Thủ Quỹ</b> chỉ thao tác sổ Quỹ &amp; xem Nhật ký (không sửa thông tin/cài đặt); <b>Ban Biên Tập</b> quản trị phả hệ &amp; cài đặt.</p>
+        <button type="button" class="btn-a btn-red" onclick="openAdminRoleLogin()"><i class="fa-solid fa-key"></i> Đăng nhập Biên tập / Thủ quỹ</button>
       </div>
 
       <div id="moreEditorContentWrap">
-        <div class="more-heritage-head"><!-- [UPDATED] v12.8 Thanh tiêu đề cổ kính cho Trung tâm Tiện ích -->
+        <div class="more-heritage-head"><!-- [UPDATED] v16.0 Thanh tiêu đề thích ứng 2 vai trò -->
           <div>
-            <div class="more-heritage-title"><i class="fa-solid fa-landmark-dome"></i> TRUNG TÂM TIỆN ÍCH BAN BIÊN TẬP</div>
-            <div class="more-heritage-sub">Quản lý tài chính nội bộ • Xưởng in phả đồ • Xuất sổ &amp; cài đặt dòng họ</div>
+            <div class="more-heritage-title" id="moreHeritageTitle"><i class="fa-solid fa-landmark-dome"></i> TRUNG TÂM TIỆN ÍCH BAN BIÊN TẬP</div>
+            <div class="more-heritage-sub" id="moreHeritageSub">Quản lý tài chính nội bộ • Xưởng in phả đồ • Xuất sổ &amp; cài đặt dòng họ</div>
           </div>
           <div class="more-heritage-status">
-            <span class="more-status-pill"><i class="fa-solid fa-circle-check"></i> Đang mở quyền Biên tập</span>
-            <button type="button" class="more-lock-btn" onclick="toggleEditMode()"><i class="fa-solid fa-lock"></i> Khóa Tiện ích</button>
+            <span class="more-status-pill" id="moreStatusPill"><i class="fa-solid fa-circle-check"></i> Đang mở quyền Biên tập</span>
+            <button type="button" class="more-lock-btn" onclick="toggleEditMode()"><i class="fa-solid fa-lock"></i> Đăng xuất / Khóa</button>
           </div>
         </div>
 
-        <div class="more-feat-grid"><!-- [UPDATED] v12.8 Lưới 5 thẻ cân đối 1 hàng trên PC -->
-          <div class="more-feat-card active-feat" data-more-card="finance" onclick="openMorePanel('finance')"><span class="mfc-bar"></span><div class="mfc-icon"><i class="fa-solid fa-graduation-cap"></i></div><h4>Quỹ khuyến học</h4><p>Quỹ Họ, Công Đức &amp; VietQR</p></div>
+        <div class="more-feat-grid"><!-- [UPDATED] v16.0 Phân quyền thẻ theo vai trò + Nhật ký minh bạch -->
+          <div class="more-feat-card active-feat" data-more-card="finance" onclick="openMorePanel('finance')"><span class="mfc-bar"></span><div class="mfc-icon"><i class="fa-solid fa-graduation-cap"></i></div><h4>Quỹ Họ &amp; Khuyến Học</h4><p>Thu Chi, Công Đức &amp; VietQR</p></div>
           <div class="more-feat-card" data-more-card="dinhfund" onclick="openMorePanel('dinhfund')"><span class="mfc-bar"></span><div class="mfc-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div><h4>Quỹ đầu đinh</h4><p>Thu suất đinh (Quyền Thủ Quỹ)</p></div>
-          <div class="more-feat-card" data-more-card="printstudio" onclick="openMorePanel('printstudio')"><span class="mfc-bar"></span><div class="mfc-icon"><i class="fa-solid fa-scroll"></i></div><h4>In phả đồ</h4><p>Xưởng in khổ lớn 3 khung cổ</p></div>
-          <div class="more-feat-card" data-more-card="qrshare" onclick="openMorePanel('qrshare')"><span class="mfc-bar"></span><div class="mfc-icon"><i class="fa-solid fa-book-bookmark"></i></div><h4>Chia sẻ &amp; In sổ</h4><p>Excel, PDF, Sao lưu &amp; Nhắc giỗ</p></div>
-          <div class="more-feat-card" data-more-card="settings" onclick="openMorePanel('settings')"><span class="mfc-bar"></span><div class="mfc-icon"><i class="fa-solid fa-gear"></i></div><h4>Cài đặt &amp; Quản trị</h4><p>Bảng Vàng, Phả hệ &amp; Bảo mật</p></div>
+          <div class="more-feat-card" data-more-card="audit" onclick="openMorePanel('audit')"><span class="mfc-bar"></span><div class="mfc-icon"><i class="fa-solid fa-clock-rotate-left"></i></div><h4>Nhật ký thao tác</h4><p>Lịch sử sửa: Biên tập &amp; Thủ quỹ</p></div>
+          <div class="more-feat-card bientap-only-card" data-more-card="printstudio" onclick="openMorePanel('printstudio')"><span class="mfc-bar"></span><div class="mfc-icon"><i class="fa-solid fa-scroll"></i></div><h4>In phả đồ</h4><p>Xưởng in khổ lớn 3 khung cổ</p></div>
+          <div class="more-feat-card bientap-only-card" data-more-card="qrshare" onclick="openMorePanel('qrshare')"><span class="mfc-bar"></span><div class="mfc-icon"><i class="fa-solid fa-book-bookmark"></i></div><h4>Chia sẻ &amp; In sổ</h4><p>Excel, PDF, Sao lưu &amp; Nhắc giỗ</p></div>
+          <div class="more-feat-card bientap-only-card" data-more-card="settings" onclick="openMorePanel('settings')"><span class="mfc-bar"></span><div class="mfc-icon"><i class="fa-solid fa-gear"></i></div><h4>Cài đặt &amp; Quản trị</h4><p>Bảng Vàng, Phả hệ &amp; Bảo mật</p></div>
+        </div>
+
+        <div id="more-audit" class="antique-box" style="display:none;"><!-- [UPDATED] v16.0 Nhật ký kiểm toán minh bạch cho cả Ban Biên Tập & Thủ Quỹ -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+              <h3 style="font-family:'Noto Serif',serif; color:var(--red-son); margin:0;"><i class="fa-solid fa-clock-rotate-left"></i> Nhật Ký Thao Tác Minh Bạch (Ai Sửa Gì)</h3>
+              <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">Tự động ghi lại mọi thao tác sửa phả hệ, cấu hình (<b>Ban Biên Tập</b>) và thu chi, suất đinh, duyệt quỹ (<b>Thủ Quỹ</b>).</div>
+            </div>
+            <button type="button" class="btn-a btn-gold" onclick="loadMoreAuditPanel(true)"><i class="fa-solid fa-rotate"></i> Tải mới nhất</button>
+          </div>
+          <div class="audit-filter-bar">
+            <button type="button" class="audit-filter-btn active" data-audit-filter="ALL" onclick="filterMoreAudit('ALL', this)">Tất cả</button>
+            <button type="button" class="audit-filter-btn" data-audit-filter="BIENTAP" onclick="filterMoreAudit('BIENTAP', this)"><i class="fa-solid fa-pen-nib"></i> Ban Biên Tập</button>
+            <button type="button" class="audit-filter-btn" data-audit-filter="THUQUY" onclick="filterMoreAudit('THUQUY', this)"><i class="fa-solid fa-coins"></i> Thủ Quỹ</button>
+            <span id="moreAuditCount" style="margin-left:auto; font-size:12px; color:var(--ink-muted);"></span>
+          </div>
+          <div id="moreAuditTableWrap" style="max-height:460px; overflow:auto; border:1px solid var(--border-wood); border-radius:10px; background:#FFFDF7;">
+            <div style="padding:16px; text-align:center; color:var(--ink-muted); font-size:13px;">Đang tải nhật ký thao tác...</div>
+          </div>
         </div>
 
         <div id="more-finance" class="antique-box">
@@ -1104,7 +1124,7 @@
           <span><i class="fa-solid fa-building-columns" style="color:var(--red-son);"></i> Chuyển khoản (Ngân hàng): <b id="qhBankBal">0 đ</b></span>
         </div>
         <div class="toolbar">
-          <button class="btn-a btn-red edit-only" onclick="openFinModal('QH')"><i class="fa-solid fa-plus"></i> Ghi phiếu Quỹ Họ</button>
+          <button class="btn-a btn-red fin-action-only" onclick="openFinModal('QH')"><i class="fa-solid fa-plus"></i> Ghi phiếu Quỹ Họ</button>
           <button class="btn-a" onclick="exportCSV('QH')"><i class="fa-solid fa-file-excel"></i> Xuất Excel (Theo bộ lọc)</button>
           <button class="btn-a btn-gold" onclick="printFinanceReport()"><i class="fa-solid fa-print"></i> In Báo Cáo Quyết Toán</button>
           <button class="btn-a" style="border-color:#7A1818;color:#7A1818;" onclick="printAnnualReport()"><i class="fa-solid fa-file-lines"></i> Báo Cáo Đại Hội Họ</button>
@@ -1144,7 +1164,7 @@
           <div class="stat-card"><div class="stat-num" id="khTon">0 đ</div><div class="stat-label">Tồn cuối kỳ</div></div>
         </div>
         <div class="toolbar">
-          <button class="btn-a btn-red edit-only" onclick="openFinModal('KH')"><i class="fa-solid fa-plus"></i> Ghi Thu / Phát Thưởng</button>
+          <button class="btn-a btn-red fin-action-only" onclick="openFinModal('KH')"><i class="fa-solid fa-plus"></i> Ghi Thu / Phát Thưởng</button>
           <button class="btn-a" onclick="exportCSV('KH')"><i class="fa-solid fa-file-excel"></i> Xuất sổ Khuyến Học</button>
         </div>
         <div class="antique-box">
@@ -1443,7 +1463,7 @@
                     </select>
                   </div>
                   <div class="fg col-2">
-                    <label>Mã PIN hiện tại</label>
+                    <label>Mã PIN Ban Biên Tập xác nhận</label><!-- [UPDATED] v16.0 Chỉ Ban Biên Tập mới đổi được mã PIN -->
                     <div style="position:relative;">
                       <input type="password" id="chgPinOld" required placeholder="Nhập mã PIN đang dùng" style="padding-right:36px;">
                       <button type="button" onclick="togglePwdEye('chgPinOld', this)" style="position:absolute; right:6px; top:50%; transform:translateY(-50%); background:none; border:none; color:var(--ink-muted); cursor:pointer;"><i class="fa-solid fa-eye"></i></button>
@@ -1552,8 +1572,12 @@
 
   <!-- MODAL MÃ PIN -->
   <div id="pinModal" class="modal-bg" data-lock-backdrop="1">
-    <div class="modal-box" style="max-width:360px; text-align:center;">
+    <div class="modal-box" style="max-width:380px; text-align:center;">
       <div class="modal-head"><h3 id="pinTitle"><i class="fa-solid fa-lock"></i> Xác Thực Mã PIN</h3><button class="btn-a" style="min-height:32px;padding:4px 10px;" onclick="closePinModal()">&times;</button></div>
+      <div id="pinRoleSwitch" class="pin-role-switch" style="display:none;"><!-- [UPDATED] v16.0 Chọn vai trò đăng nhập ngay tại 1 cổng -->
+        <button type="button" id="pinRoleBtnBT" class="pin-role-btn active-bt" onclick="selectPinLoginRole('BIENTAP')"><i class="fa-solid fa-pen-nib"></i> Ban Biên Tập</button>
+        <button type="button" id="pinRoleBtnTQ" class="pin-role-btn" onclick="selectPinLoginRole('THUQUY')"><i class="fa-solid fa-coins"></i> Thủ Quỹ</button>
+      </div>
       <p id="pinDesc" style="font-size:13px; color:var(--ink-muted); margin-bottom:10px;"></p>
       <input type="password" id="pinInput" class="input-a" style="width:100%; text-align:center; font-size:18px; letter-spacing:4px;" placeholder="••••" onkeydown="if(event.key==='Enter') confirmPinModal()">
       <div style="margin-top:12px; display:flex; gap:8px; justify-content:center;">
@@ -1875,7 +1899,7 @@ window.__SHRINE_ART_URI__ = './assets/art_17.webp';
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v15.9"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v16.0"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {
@@ -2437,7 +2461,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       }
       loadAll();
     }
-    let collapsed = new Set(), vCollapsed = new Set(), highlightId = '', isEditMode = false;
+    let collapsed = new Set(), vCollapsed = new Set(), highlightId = '', isEditMode = false, isTreasurerMode = false, _pinLoginMode = false; // [UPDATED] v16.0
     let treeViewMode = (window.innerWidth < 768) ? 'vertical' : 'chart';
     let focusRootId = '';
     let compactDeepMode = false;
@@ -2542,9 +2566,72 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       try { sessionStorage.removeItem(k); } catch (e) {}
     }
 
+    function selectPinLoginRole(role) { // [UPDATED] v16.0 Chuyển đổi vai trò đăng nhập ngay trên hộp thoại PIN
+      pinRoleCurrent = (role === 'THUQUY') ? 'THUQUY' : 'BIENTAP';
+      const isTQ = pinRoleCurrent === 'THUQUY';
+      const bBT = document.getElementById('pinRoleBtnBT');
+      const bTQ = document.getElementById('pinRoleBtnTQ');
+      if (bBT) bBT.className = 'pin-role-btn' + (!isTQ ? ' active-bt' : '');
+      if (bTQ) bTQ.className = 'pin-role-btn' + (isTQ ? ' active-tq' : '');
+      document.getElementById('pinTitle').innerHTML = isTQ
+        ? '<i class="fa-solid fa-coins"></i> Đăng Nhập Thủ Quỹ'
+        : '<i class="fa-solid fa-pen-nib"></i> Đăng Nhập Ban Biên Tập';
+      document.getElementById('pinDesc').textContent = isTQ
+        ? 'Thủ Quỹ chỉ được thao tác Quỹ Họ, Khuyến Học, Đầu Đinh & xem Nhật ký (không sửa phả hệ/cài đặt):'
+        : 'Ban Biên Tập quản trị phả đồ, thông tin dòng họ, cài đặt & bảo mật:';
+      const inp = document.getElementById('pinInput');
+      if (inp) { inp.value = ''; inp.focus(); }
+    }
+
+    function openAdminRoleLogin(defaultRole, onSuccess) { // [UPDATED] v16.0 Cổng đăng nhập chung cho Ban Biên Tập & Thủ Quỹ
+      _pinLoginMode = true;
+      const sw = document.getElementById('pinRoleSwitch');
+      if (sw) sw.style.display = 'grid';
+      selectPinLoginRole(defaultRole === 'THUQUY' ? 'THUQUY' : 'BIENTAP');
+      pinCallback = function(token) {
+        const chosenRole = pinRoleCurrent;
+        if (chosenRole === 'THUQUY') {
+          setRolePin('THUQUY', token);
+          isTreasurerMode = true;
+          isEditMode = false;
+          document.body.classList.remove('edit-mode');
+          document.body.classList.add('treasurer-mode');
+          const btnE = document.getElementById('btnEditMode');
+          if (btnE) {
+            btnE.classList.add('active', 'treasurer-active');
+            btnE.innerHTML = '<i class="fa-solid fa-coins"></i> <span>Thủ quỹ</span>';
+          }
+          if (typeof renderMoreProtectionState === 'function') renderMoreProtectionState();
+          toast('Đã mở quyền Thủ Quỹ (chỉ thao tác Tài chính & xem Nhật ký)!');
+        } else {
+          setRolePin('BIENTAP', token);
+          isEditMode = true;
+          isTreasurerMode = false;
+          document.body.classList.remove('treasurer-mode');
+          document.body.classList.add('edit-mode');
+          const btnE = document.getElementById('btnEditMode');
+          if (btnE) {
+            btnE.classList.remove('treasurer-active');
+            btnE.classList.add('active');
+            btnE.innerHTML = '<i class="fa-solid fa-pen-nib"></i> <span>Biên tập</span>';
+          }
+          const _es = document.getElementById('admEditStatusText');
+          if (_es) { _es.textContent = 'Đang BẬT'; _es.style.color = '#166534'; }
+          if (typeof renderMoreProtectionState === 'function') renderMoreProtectionState();
+          toast('Đã mở Chế độ Ban Biên Tập Phả đồ & Tiện ích!');
+        }
+        if (typeof onSuccess === 'function') onSuccess(chosenRole);
+      };
+      openModal('pinModal');
+      setTimeout(() => { const inp = document.getElementById('pinInput'); if (inp) inp.focus(); }, 100);
+    }
+
     function requirePin(role, cb) {
       const saved = getRolePin(role);
       if (saved) { cb(saved); return; }
+      _pinLoginMode = false;
+      const sw = document.getElementById('pinRoleSwitch');
+      if (sw) sw.style.display = 'none';
       pinRoleCurrent = role;
       pinCallback = cb;
       const isTQ = role === 'THUQUY';
@@ -2558,7 +2645,13 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       openModal('pinModal');
       setTimeout(() => document.getElementById('pinInput').focus(), 100);
     }
-    function closePinModal() { pinCallback = null; closeModal('pinModal'); }
+    function closePinModal() {
+      pinCallback = null;
+      _pinLoginMode = false;
+      const sw = document.getElementById('pinRoleSwitch');
+      if (sw) sw.style.display = 'none';
+      closeModal('pinModal');
+    }
     function confirmPinModal() {
       const p = document.getElementById('pinInput').value.trim();
       if (!p) return toast('Vui lòng nhập mã PIN!');
@@ -2629,30 +2722,34 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
     function toggleDarkMode() { document.body.classList.toggle('dark-mode'); }
     function toggleLargeText() { document.body.classList.toggle('large-text'); toast(document.body.classList.contains('large-text') ? 'Đã bật Chữ Lớn' : 'Đã về cỡ chữ chuẩn'); }
 
-    function toggleEditMode() {
-      if (!isEditMode) {
-        requirePin('BIENTAP', pin => {
-          showLoad(true, 'Đang xác thực Ban Biên Tập...');
-          google.script.run.withSuccessHandler(r => {
-            showLoad(false);
-            if (r && r.success) {
-              setRolePin('BIENTAP', pin);
-              isEditMode = true; document.body.classList.add('edit-mode');
-              document.getElementById('btnEditMode').classList.add('active'); const _es = document.getElementById('admEditStatusText'); if (_es) { _es.textContent = 'Đang BẬT'; _es.style.color = '#166534'; }
-              if (typeof renderMoreProtectionState === 'function') renderMoreProtectionState(); // [UPDATED] v12.7
-              toast('Đã mở Chế độ Biên tập Phả đồ & Tiện ích!');
-            } else { clearRolePin('BIENTAP'); toast(r ? r.message : 'Sai mã PIN!'); }
-          }).withFailureHandler(e => { showLoad(false); toast('Lỗi: ' + e.message); }).checkRolePin('BIENTAP', pin);
+    function toggleEditMode() { // [UPDATED] v16.0 Cổng đăng nhập chung Ban Biên Tập & Thủ Quỹ
+      if (!isEditMode && !isTreasurerMode) {
+        openAdminRoleLogin('BIENTAP', function(role) {
+          if (role === 'THUQUY') {
+            pendingMorePanel = 'finance';
+            goTab('more');
+          }
         });
       } else {
-        isEditMode = false; document.body.classList.remove('edit-mode');
-        document.getElementById('btnEditMode').classList.remove('active'); const _es = document.getElementById('admEditStatusText'); if (_es) { _es.textContent = 'Đang TẮT'; _es.style.color = '#8B1515'; }
-        if (typeof renderMoreProtectionState === 'function') renderMoreProtectionState(); // [UPDATED] v12.7
+        const wasTQ = isTreasurerMode && !isEditMode;
+        isEditMode = false;
+        isTreasurerMode = false;
+        document.body.classList.remove('edit-mode', 'treasurer-mode');
+        clearRolePin('BIENTAP');
+        clearRolePin('THUQUY');
+        const btnE = document.getElementById('btnEditMode');
+        if (btnE) {
+          btnE.classList.remove('active', 'treasurer-active');
+          btnE.innerHTML = '<i class="fa-solid fa-pen-nib"></i> <span>Biên tập</span>';
+        }
+        const _es = document.getElementById('admEditStatusText');
+        if (_es) { _es.textContent = 'Đang TẮT'; _es.style.color = '#8B1515'; }
+        if (typeof renderMoreProtectionState === 'function') renderMoreProtectionState();
         const _moreTab = document.getElementById('tab-more');
         if (_moreTab && _moreTab.classList.contains('active')) {
           goTab('overview');
-          toast('Đã khóa khu vực Tiện ích (chỉ dành cho Ban Biên Tập).');
         }
+        toast(wasTQ ? 'Đã đăng xuất chế độ Thủ Quỹ & khóa khu vực Tài chính.' : 'Đã khóa Chế độ Biên tập & khu vực Tiện ích.');
       }
     }
 
@@ -2832,26 +2929,11 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         openFamilyGate(name);
         return;
       }
-      if (name === 'more' && !isEditMode) { // [UPDATED] v12.7 Chỉ Ban Biên Tập mới vào được Tiện ích
+      if (name === 'more' && !isEditMode && !isTreasurerMode) { // [UPDATED] v16.0 Mở cổng chọn vai trò Ban Biên Tập / Thủ Quỹ
         const _targetPanel = pendingMorePanel || 'finance';
-        requirePin('BIENTAP', pin => {
-          showLoad(true, 'Đang xác thực Ban Biên Tập...');
-          google.script.run.withSuccessHandler(r => {
-            showLoad(false);
-            if (r && r.success) {
-              setRolePin('BIENTAP', pin);
-              isEditMode = true;
-              document.body.classList.add('edit-mode');
-              const _btnE = document.getElementById('btnEditMode'); if (_btnE) _btnE.classList.add('active');
-              const _es = document.getElementById('admEditStatusText'); if (_es) { _es.textContent = 'Đang BẬT'; _es.style.color = '#166534'; }
-              pendingMorePanel = _targetPanel;
-              goTab('more');
-              toast('Đã mở khu vực Tiện ích (Ban Biên Tập)!');
-            } else {
-              clearRolePin('BIENTAP');
-              toast(r ? r.message : 'Sai mã PIN Ban Biên Tập!');
-            }
-          }).withFailureHandler(e => { showLoad(false); toast('Lỗi: ' + e.message); }).checkRolePin('BIENTAP', pin);
+        openAdminRoleLogin((_targetPanel === 'finance' || _targetPanel === 'dinhfund') ? 'THUQUY' : 'BIENTAP', function(role) {
+          pendingMorePanel = (role === 'THUQUY' && !['finance','dinhfund','audit'].includes(_targetPanel)) ? 'finance' : _targetPanel;
+          goTab('more');
         });
         return;
       }
@@ -5063,8 +5145,8 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
     }
 
     function openFinModal(mode) {
-      if (!document.body.classList.contains('edit-mode')) {
-        toast('Chỉ Ban Biên Tập / Thủ Quỹ mới được ghi Sổ Quỹ! Vui lòng bấm nút Biên tập để xác thực.', 'warn');
+      if (!document.body.classList.contains('edit-mode') && !document.body.classList.contains('treasurer-mode')) {
+        toast('Vui lòng đăng nhập quyền Thủ Quỹ hoặc Ban Biên Tập để ghi Sổ Quỹ!', 'warn');
         return;
       }
       document.getElementById('finForm').reset();
@@ -5156,8 +5238,8 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
     }
 
     function cancelFin(mode, maPhieu) {
-      if (!document.body.classList.contains('edit-mode')) {
-        toast('Chỉ Ban Biên Tập / Thủ Quỹ mới được hủy phiếu Sổ Quỹ!', 'warn');
+      if (!document.body.classList.contains('edit-mode') && !document.body.classList.contains('treasurer-mode')) {
+        toast('Vui lòng đăng nhập quyền Thủ Quỹ hoặc Ban Biên Tập để hủy phiếu Sổ Quỹ!', 'warn');
         return;
       }
       askConfirm('Hủy Chứng Từ Kế Toán', `Chứng từ ${maPhieu} sẽ chuyển sang trạng thái "Đã hủy" (không xóa trắng để lưu vết kiểm toán).`, true, reason => {
@@ -5197,7 +5279,10 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       }, accessCode);
     }
 
-    function approveDG(ma, isFin) {
+    function approveDG(ma, isFin) { // [UPDATED] v16.0 Thủ Quỹ chỉ duyệt đề xuất tài chính
+      if (!isFin && isTreasurerMode && !isEditMode) {
+        return toast('Thủ Quỹ chỉ có quyền duyệt đóng góp tài chính; đề xuất phả hệ do Ban Biên Tập duyệt!', 'warn');
+      }
       const role = isFin ? 'THUQUY' : 'BIENTAP';
       const msg = isFin ? 'Duyệt đóng góp tài chính này và tự động hạch toán vào sổ Quỹ?' : 'Xác nhận duyệt đề xuất phả hệ này?';
       askConfirm('Duyệt Đóng Góp', msg, false, () => {
@@ -5212,13 +5297,25 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       });
     }
 
-    // 5. TIỆN ÍCH (CHỈ BAN BIÊN TẬP) [UPDATED] v12.7
+    // 5. TIỆN ÍCH (PHÂN QUYỀN BAN BIÊN TẬP & THỦ QUỸ) [UPDATED] v16.0
     function renderMoreProtectionState() {
       const gate = document.getElementById('moreEditorGateBanner');
       const wrap = document.getElementById('moreEditorContentWrap');
-      const allowed = !!(DB && DB.unlocked && isEditMode);
+      const allowed = !!(DB && DB.unlocked && (isEditMode || isTreasurerMode));
       if (gate) gate.style.display = allowed ? 'none' : 'block';
       if (wrap) wrap.style.display = allowed ? 'block' : 'none';
+      const tEl = document.getElementById('moreHeritageTitle');
+      const sEl = document.getElementById('moreHeritageSub');
+      const pEl = document.getElementById('moreStatusPill');
+      if (isTreasurerMode && !isEditMode) {
+        if (tEl) tEl.innerHTML = '<i class="fa-solid fa-coins"></i> TRUNG TÂM TÀI CHÍNH — THỦ QUỸ';
+        if (sEl) sEl.textContent = 'Chỉ thao tác Quỹ Họ, Quỹ Khuyến Học, Quỹ Đầu Đinh & xem Nhật ký minh bạch (không sửa thông tin/cài đặt)';
+        if (pEl) pEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Đang mở quyền Thủ Quỹ';
+      } else {
+        if (tEl) tEl.innerHTML = '<i class="fa-solid fa-landmark-dome"></i> TRUNG TÂM TIỆN ÍCH BAN BIÊN TẬP';
+        if (sEl) sEl.textContent = 'Quản lý tài chính nội bộ • Nhật ký kiểm toán • Xưởng in phả đồ • Xuất sổ & cài đặt dòng họ';
+        if (pEl) pEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Đang mở quyền Biên tập';
+      }
     }
 
     function renderDirProtectionState() {
@@ -5275,12 +5372,17 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       if (tb) tb.innerHTML = rowsHtml || '<tr><td colspan="4">Chưa có thành viên Nam còn sống.</td></tr>';
     }
 
-    function openMorePanel(k) {
+    function openMorePanel(k) { // [UPDATED] v16.0 Hỗ trợ vai trò Thủ Quỹ (chỉ Tài chính + Nhật ký)
       if (!DB || !DB.unlocked) { openFamilyGate('more'); return; }
-      if (!isEditMode) { pendingMorePanel = k; goTab('more'); return; }
+      if (!isEditMode && !isTreasurerMode) { pendingMorePanel = k; goTab('more'); return; }
       renderMoreProtectionState();
-      const panels = ['finance','dinhfund','printstudio','qrshare','settings']; // [UPDATED] v12.8
-      const target = panels.includes(k) ? k : 'finance';
+      const tqPanels = ['finance', 'dinhfund', 'audit'];
+      const panels = ['finance', 'dinhfund', 'audit', 'printstudio', 'qrshare', 'settings'];
+      let target = panels.includes(k) ? k : 'finance';
+      if (isTreasurerMode && !isEditMode && !tqPanels.includes(target)) {
+        toast('Thủ Quỹ chỉ có quyền thao tác Tài chính & xem Nhật ký!', 'warn');
+        target = 'finance';
+      }
       panels.forEach(x => {
         const el = document.getElementById('more-' + x);
         if (el) el.style.display = (x === target) ? 'block' : 'none';
@@ -5290,11 +5392,60 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       });
       if (target === 'finance' && typeof renderFinance === 'function') renderFinance();
       if (target === 'dinhfund' && typeof renderDinh === 'function') renderDinh();
+      if (target === 'audit' && typeof loadMoreAuditPanel === 'function') loadMoreAuditPanel(false);
       if (target === 'settings') {
         if (typeof renderSettingsHonorList === 'function') renderSettingsHonorList();
         if (typeof renderSettingsHistoryList === 'function') renderSettingsHistoryList();
         if (typeof syncDauReToolbarState === 'function') syncDauReToolbarState();
       }
+    }
+
+    let _moreAuditCache = null, _moreAuditFilter = 'ALL'; // [UPDATED] v16.0 Bảng Nhật ký thao tác minh bạch
+    function formatAuditRoleBadge_(role) {
+      const r = String(role || '').toUpperCase();
+      if (r === 'BIENTAP') return '<span class="audit-role-badge audit-role-bt"><i class="fa-solid fa-pen-nib"></i> Ban Biên Tập</span>';
+      if (r === 'THUQUY') return '<span class="audit-role-badge audit-role-tq"><i class="fa-solid fa-coins"></i> Thủ Quỹ</span>';
+      return '<span class="audit-role-badge audit-role-other">' + esc(role || 'Hệ thống') + '</span>';
+    }
+    function renderMoreAuditTable_() {
+      const wrap = document.getElementById('moreAuditTableWrap');
+      const cnt = document.getElementById('moreAuditCount');
+      if (!wrap) return;
+      const all = Array.isArray(_moreAuditCache) ? _moreAuditCache : [];
+      const list = (_moreAuditFilter === 'ALL') ? all : all.filter(x => String(x.role || '').toUpperCase() === _moreAuditFilter);
+      if (cnt) cnt.textContent = 'Hiển thị ' + list.length + ' / ' + all.length + ' bản ghi gần nhất';
+      if (!list.length) {
+        wrap.innerHTML = '<div style="padding:16px; text-align:center; color:var(--ink-muted); font-size:13px;">Chưa có bản ghi nhật ký nào thuộc bộ lọc này.</div>';
+        return;
+      }
+      wrap.innerHTML = '<table style="width:100%; border-collapse:collapse; font-size:12.5px;">' +
+        '<thead><tr style="background:#F3E5C8; text-align:left; position:sticky; top:0;"><th style="padding:8px;">Thời gian</th><th style="padding:8px;">Người thao tác</th><th style="padding:8px;">Hành động</th><th style="padding:8px;">Chi tiết thay đổi</th></tr></thead><tbody>' +
+        list.map(x => `<tr style="border-top:1px solid #EFE2C4;"><td style="padding:7px 8px; white-space:nowrap; color:var(--ink-muted);">${esc(x.time)}</td><td style="padding:7px 8px;">${formatAuditRoleBadge_(x.role)}</td><td style="padding:7px 8px; font-weight:600;">${esc(x.action)}</td><td style="padding:7px 8px;">${esc(x.detail)}</td></tr>`).join('') +
+        '</tbody></table>';
+    }
+    function filterMoreAudit(roleFilter, btn) {
+      _moreAuditFilter = roleFilter || 'ALL';
+      document.querySelectorAll('.audit-filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderMoreAuditTable_();
+    }
+    function loadMoreAuditPanel(forceReload) {
+      if (!forceReload && Array.isArray(_moreAuditCache)) { renderMoreAuditTable_(); return; }
+      const activeRole = isEditMode ? 'BIENTAP' : 'THUQUY';
+      const tok = getRolePin(activeRole) || getRolePin('BIENTAP') || getRolePin('THUQUY');
+      const fetchWithPin = (pin) => {
+        showLoad(true, 'Đang tải Nhật ký thao tác...');
+        google.script.run.withSuccessHandler(r => {
+          showLoad(false);
+          if (r && r.success) {
+            _moreAuditCache = r.logs || [];
+            renderMoreAuditTable_();
+          } else {
+            toast((r && r.error) || 'Không tải được nhật ký!');
+          }
+        }).withFailureHandler(err => { showLoad(false); toast('Lỗi tải nhật ký: ' + err.message); }).getAuditLogs(pin, 120);
+      };
+      if (tok) fetchWithPin(tok);
+      else requirePin(activeRole, fetchWithPin);
     }
 
     // [UPDATED] v14.3 Directory Pro: Bộ lọc đa chiều, tìm không dấu, sắp xếp, chip nhanh & nhảy thẳng tới Phả Đồ
@@ -6263,7 +6414,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
             }
             box.innerHTML = '<table style="width:100%; border-collapse:collapse; font-size:12.5px;">' +
               '<thead><tr style="background:#F3E5C8; text-align:left;"><th style="padding:7px 8px;">Thời gian</th><th style="padding:7px 8px;">Vai trò</th><th style="padding:7px 8px;">Hành động</th><th style="padding:7px 8px;">Chi tiết</th></tr></thead><tbody>' +
-              r.logs.map(x => `<tr style="border-top:1px solid #E8D7B4;"><td style="padding:6px 8px; white-space:nowrap;">${esc(x.time)}</td><td style="padding:6px 8px; font-weight:700;">${esc(x.role)}</td><td style="padding:6px 8px;">${esc(x.action)}</td><td style="padding:6px 8px;">${esc(x.detail)}</td></tr>`).join('') +
+              r.logs.map(x => `<tr style="border-top:1px solid #E8D7B4;"><td style="padding:6px 8px; white-space:nowrap;">${esc(x.time)}</td><td style="padding:6px 8px;">${formatAuditRoleBadge_(x.role)}</td><td style="padding:6px 8px;">${esc(x.action)}</td><td style="padding:6px 8px;">${esc(x.detail)}</td></tr>`).join('') +
               '</tbody></table>';
           } else {
             if (r && r.error && (r.error.includes('PIN') || r.error.includes('hết hạn'))) clearRolePin('BIENTAP');
