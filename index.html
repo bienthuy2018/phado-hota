@@ -648,32 +648,14 @@
       white-space: nowrap !important;
     }
 
-    /* [UPDATED] v16.0.11 (Phương án 3): Tự động ẩn banner ở tab Phả Đồ & thu gọn cân đối banner các tab khác trên PC */
+    /* [UPDATED] v16.0.13: CHỈ ẩn/hiện banner riêng trong tab Phả Đồ (#tab-tree); giữ nguyên 100% banner Tổng quan & Dâng Hương */
     #tab-tree .tree-scroll-header {
       display: none !important;
     }
     #tab-tree .tree-scroll-header.is-banner-shown {
       display: block !important;
     }
-    #tab-tree .tree-scroll-header.is-banner-shown img {
-      max-height: 195px !important;
-      width: auto !important;
-      max-width: 100% !important;
-      margin: 0 auto !important;
-      display: block !important;
-    }
     @media (min-width: 769px) {
-      #heroBannerWrap .hero-banner-inner {
-        padding-top: 4px !important;
-        padding-bottom: 4px !important;
-      }
-      #heroBannerWrap .hero-banner-img {
-        max-height: 205px !important;
-        width: auto !important;
-        max-width: 100% !important;
-        margin: 0 auto !important;
-        display: block !important;
-      }
       main.tree-wide-mode .tree-viewport {
         height: calc(100vh - 178px) !important;
         min-height: 540px !important;
@@ -755,7 +737,7 @@
         <div>
           <div class="hd-title-stack"><!-- [UPDATED] -->
             <h1 id="hdTitle">PHẢ ĐỒ HỌ TẠ</h1>
-            <div class="hd-ver-row"><span id="hdVerBadge" class="hd-ver-badge">v16.0.11</span><!-- [UPDATED] v12.22 --><!-- [UPDATED] v12.10 --><!-- [UPDATED] v12.8 --><!-- [UPDATED] v12.7 --></div><!-- [UPDATED] v12.1 -->
+            <div class="hd-ver-row"><span id="hdVerBadge" class="hd-ver-badge">v16.0.13</span><!-- [UPDATED] v12.22 --><!-- [UPDATED] v12.10 --><!-- [UPDATED] v12.8 --><!-- [UPDATED] v12.7 --></div><!-- [UPDATED] v12.1 -->
           </div>
         </div>
       </div>
@@ -2201,7 +2183,7 @@ window.__SHRINE_ART_URI__ = './assets/art_17.webp';
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v16.0.11"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v16.0.13"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {

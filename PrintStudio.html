@@ -3735,17 +3735,19 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
 
         var _isUniform = (!useLeftRight && _smartEff && _smartEff.isUniform);
         var maxNameLines = _isUniform ? 4 : (isSlim ? 6 : (isTight ? 4 : 4));
-        // [UPDATED] v12.69: Cỡ chữ thẻ ngang tỉ lệ hài hòa và áp dụng fontScale ngay từ bước đo khung
-        var nameSz = (_isUniform
-          ? Math.max(7.2, Math.min(40, Math.round(Math.min(cw * 0.132, availH * 0.34))))
+        // [UPDATED] v16.0.12: Lưu baseNameSz gốc trước khi nhân _preFontScale để khi tăng Chữ đời + / Rộng + chữ luôn phóng to chuẩn theo khung thẻ thực tế
+        var _baseNameSz = (_isUniform
+          ? Math.max(7.2, Math.min(48, Math.round(Math.min(cw * 0.138, availH * 0.36))))
           : (isSlim
               ? Math.max(7.5, Math.min(14, Math.round(Math.min(cw * 0.24, availH * 0.24))))
               : (tier === 1
-                  ? Math.max(14, Math.min(38, Math.round(Math.min(cw * 0.125, availH * 0.34))))
+                  ? Math.max(14, Math.min(44, Math.round(Math.min(cw * 0.132, availH * 0.36))))
                   : (tier === 2
-                      ? Math.max(11.5, Math.min(30, Math.round(Math.min(cw * 0.138, availH * 0.32))))
-                      : Math.max(9.5, Math.min(24, Math.round(Math.min(cw * 0.16, availH * 0.30)))))))) * _preFontScale;
-        var detSz = Math.max(6.2, Math.min(20, nameSz * 0.58));
+                      ? Math.max(11.5, Math.min(34, Math.round(Math.min(cw * 0.142, availH * 0.34))))
+                      : Math.max(9.5, Math.min(28, Math.round(Math.min(cw * 0.165, availH * 0.32))))))));
+        var _baseDetSz = Math.max(6.2, Math.min(22, _baseNameSz * 0.58));
+        var nameSz = _baseNameSz * _preFontScale;
+        var detSz = _baseDetSz * _preFontScale;
 
         function measureH(ns, ds) {
           ctx.font = '700 ' + ns + 'px ' + SERIF;
@@ -3839,7 +3841,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
             mode: isSlim ? 'slim' : 'normal', nameSz: nameSz, detSz: detSz,
             displayName: displayName, details: details, bandH: bandH, topReserve: topReserve,
             padX: padX, textMaxW: textMaxW, maxNameLines: maxNameLines, isTight: isTight, isSlim: isSlim,
-            showDecLotus: hShowDec, decReserve: hDecReserve, botPad: botPad, fontScaleApplied: _preFontScale
+            showDecLotus: hShowDec, decReserve: hDecReserve, botPad: botPad, baseNameSz: _baseNameSz, baseDetSz: _baseDetSz, fontScaleApplied: _preFontScale
           };
         }
         n.kids.forEach(preMeasureNode);
@@ -5148,10 +5150,13 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           }
           ctx.restore();
         } else {
-          // [UPDATED] v14.9: Dàn chữ theo bề rộng thật (_liveTextMaxW = cw - 2*padX) & tự co vừa đủ chiều cao khả dụng, không cắt dấu ba chấm khi sửa chữ dài
+          // [UPDATED] v16.0.12: Áp dụng trực tiếp genFontScale (Chữ đời +) & nodeFontScale (A+) lên baseNameSz theo bề rộng/cao thực tế của thẻ
           var _tTuneH = loadBranchTune();
-          var _hNameSz = Math.max(4.5, L.nameSz * (L.fontScaleApplied ? 1.0 : (_tTuneH.fontScale || 1.0)));
-          var _hDetSz = Math.max(4.2, L.detSz * (L.fontScaleApplied ? 1.0 : (_tTuneH.fontScale || 1.0)));
+          var _hGenFS = (_tTuneH.genFontScale && Number(_tTuneH.genFontScale[n.depth])) || 1.0;
+          var _hNodeFS = (m && m.id && _tTuneH.nodeFontScale && Number(_tTuneH.nodeFontScale[m.id])) || 1.0;
+          var _hTotalFS = Math.max(0.50, Math.min(2.60, (Number(_tTuneH.fontScale) || 1.0) * _hGenFS * _hNodeFS));
+          var _hNameSz = Math.max(4.5, (L.baseNameSz || L.nameSz) * _hTotalFS);
+          var _hDetSz = Math.max(4.2, (L.baseDetSz || L.detSz) * _hTotalFS);
           var _botLimit = y + ch - (L.botPad || 4) - _liveDecRes;
           var _usableH = Math.max(12, _botLimit - (y + L.topReserve));
           var _maxNL = Math.max(L.maxNameLines || 4, 6);
@@ -6533,6 +6538,10 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       };
       // [UPDATED] v14.4: Chỉnh độc lập Cao (y) / Rộng (x) cho 1 thẻ hoặc Cả hàng đời
       window.cqbScaleAxisStep = function(axis, delta) {
+        if (APP.selectRowMode && typeof window.cqbGenAxisStep === 'function') {
+          window.cqbGenAxisStep(axis, delta);
+          return;
+        }
         var node = _getNodeById(APP.selectedNodeId);
         if (!node || !node.m) return;
         pushUndoSnapshot();
@@ -6600,14 +6609,19 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         pushUndoSnapshot();
         if (typeof resetGenOffset === 'function') resetGenOffset(node.depth);
       };
+      // [UPDATED] v16.0.12: Khi đang bật "Chọn cả hàng", nút A+ / A− tự động tăng/giảm cỡ chữ cho cả hàng đời
       window.cqbFontStep = function(delta) {
+        if (APP.selectRowMode && typeof window.cqbGenFontStep === 'function') {
+          window.cqbGenFontStep(delta);
+          return;
+        }
         var node = _getNodeById(APP.selectedNodeId);
         if (!node || !node.m) return;
         pushUndoSnapshot();
         var t = loadBranchTune();
         t.nodeFontScale = t.nodeFontScale || {};
         var cur = Number(t.nodeFontScale[node.m.id]) || 1.0;
-        t.nodeFontScale[node.m.id] = Math.round(Math.max(0.50, Math.min(2.20, cur + delta)) * 100) / 100;
+        t.nodeFontScale[node.m.id] = Math.round(Math.max(0.50, Math.min(2.50, cur + delta)) * 100) / 100;
         saveBranchTune(t);
         scheduleRender(false);
       };
@@ -6619,7 +6633,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         var t = loadBranchTune();
         t.genFontScale = t.genFontScale || {};
         var cur = Number(t.genFontScale[node.depth]) || 1.0;
-        t.genFontScale[node.depth] = Math.round(Math.max(0.50, Math.min(2.20, cur + delta)) * 100) / 100;
+        t.genFontScale[node.depth] = Math.round(Math.max(0.50, Math.min(2.50, cur + delta)) * 100) / 100;
         saveBranchTune(t);
         renderGenOffsetControls(APP.lastLevelsCount || 0, t);
         scheduleRender(false);
