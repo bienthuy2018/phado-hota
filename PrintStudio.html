@@ -1237,6 +1237,12 @@
                       <input type="range" id="prLineScale" min="0.5" max="3.0" step="0.1" value="1.0" oninput="onManualTuneChange('lineScale', this.value)">
                       <span class="ps-tune-val" id="valLineScale">1.0×</span>
                     </div>
+                    <!-- [UPDATED] v16.0.10: Thanh kéo Phóng/Thu cân cả cây đồng bộ -->
+                    <div class="ps-tune-row">
+                      <label for="prTreeScale">Phóng cả cây</label>
+                      <input type="range" id="prTreeScale" min="0.6" max="1.6" step="0.05" value="1.0" oninput="onManualTuneChange('treeScale', this.value)">
+                      <span class="ps-tune-val" id="valTreeScale">1.00×</span>
+                    </div>
                     <div class="ps-tune-row">
                       <label for="prCardScale">Cỡ thẻ bài</label>
                       <input type="range" id="prCardScale" min="0.6" max="1.6" step="0.05" value="1.0" oninput="onManualTuneChange('cardScale', this.value)">
@@ -2725,45 +2731,43 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
 
         var totalBaseW = Math.max(BASE_CARD_W, tree._subW);
         var totalBaseH = (maxDepthFound + 1) * BASE_CARD_H + maxDepthFound * gapYBase;
-        // [UPDATED] v12.26: Khóa trần tỉ lệ phóng (maxS) để khi xem chi/nhánh nhỏ (1–3 vị) thẻ bài vẫn gọn đẹp, cân đối giữa khung
-        var maxCardW = Math.min(areaW * 0.28, 380);
-        var maxCardH = Math.min(areaH * 0.24, 210);
+        // [UPDATED] v16.0.10: Bỏ trần cứng 380x210px, tự động bung to cân đều theo khổ in thực + hỗ trợ thanh kéo Phóng cả cây (treeScale)
+        var _tsMult = (typeof loadBranchTune === 'function') ? Math.max(0.6, Math.min(1.6, Number(loadBranchTune().treeScale) || 1.0)) : 1.0;
+        var maxCardW = areaW * 0.28;
+        var maxCardH = areaH * 0.24;
         var maxS = Math.min(maxCardW / BASE_CARD_W, maxCardH / BASE_CARD_H);
-        var S = Math.min(areaW / totalBaseW, areaH / totalBaseH, maxS);
+        var baseFitS = Math.min((areaW * 0.94) / totalBaseW, (areaH * 0.90) / totalBaseH, maxS);
+        var S = baseFitS * _tsMult;
         var uniformW = BASE_CARD_W * S, uniformH = BASE_CARD_H * S;
-        // [UPDATED] v12.33: Tự động mở rộng CHIỀU CAO thẻ (uniformH) khi khổ in còn dư nhiều khoảng dọc
-        // để thẻ thành viên to, bề thế, chữ rõ đẹp trên bản in lớn 90x110 thay vì dẹt nhỏ và cách nhau xa!
+        // Tự động mở rộng CHIỀU CAO thẻ cân xứng khi khổ in còn dư khoảng dọc
         var minGapY = Math.max(46, gapYBase * S);
         if (maxDepthFound >= 1) {
-          var desiredGapMin = Math.max(minGapY, Math.min(130, areaH * 0.085));
-          var maxCardHByWidth = Math.min(Math.max(210, uniformW * 1.18), 290);
-          var roomPerCardH = (areaH * 0.88 - maxDepthFound * desiredGapMin) / (maxDepthFound + 1);
+          var desiredGapMin = Math.max(minGapY, Math.min(areaH * 0.10, areaH * 0.085 * _tsMult));
+          var maxCardHByWidth = Math.min(Math.max(240, uniformW * 0.88), areaH * 0.24 * Math.max(1.0, _tsMult));
+          var roomPerCardH = (areaH * 0.90 - maxDepthFound * desiredGapMin) / (maxDepthFound + 1);
           if (roomPerCardH > uniformH) {
             uniformH = Math.min(maxCardHByWidth, roomPerCardH);
           }
         }
-        // [UPDATED] v12.32/v12.33: Giãn đều khoảng cách hàng đời (effGapY) theo chiều cao còn lại (không quá thưa)
+        // Giãn đều khoảng cách hàng đời (effGapY) theo chiều cao còn lại
         var rowsCardsH = (maxDepthFound + 1) * uniformH;
         var effGapY = minGapY;
         if (maxDepthFound >= 1) {
-          var availGapRoom = Math.max(0, areaH * 0.88 - rowsCardsH);
+          var availGapRoom = Math.max(0, areaH * 0.90 - rowsCardsH);
           var idealGapY = availGapRoom / maxDepthFound;
-          var maxGapY = Math.min(areaH * 0.20, Math.max(uniformH * 0.95, 190));
+          var maxGapY = Math.min(areaH * 0.22, Math.max(uniformH * 0.95, areaH * 0.14));
           effGapY = Math.max(minGapY, Math.min(maxGapY, idealGapY));
         }
-        // [UPDATED] v12.34: Quy chuẩn phân tầng truyền thống theo yêu cầu:
-        //  - Đời I (cụ đầu nhánh): lớn & bề thế nhất
-        //  - Đời II: lớn hơn đời III & đặt GẦN Đời I hơn (rút gọn khe nối Đời I -> Đời II)
-        //  - Từ Đời III trở đi: giữ gọn để hàng đông con cháu vẫn đều, 0 đè nhau
+        // Quy chuẩn phân tầng truyền thống theo tỷ lệ khung thực
         var uNodesByDepth = []; for (var ud = 0; ud < levels; ud++) uNodesByDepth.push([]);
         var tierH = [], tierWScale = [];
         for (var td = 0; td <= maxDepthFound; td++) {
           if (maxDepthFound >= 2 && td === 0) {
-            tierH.push(Math.min(265, Math.round(uniformH * 1.18)));
-            tierWScale.push(1.38);
+            tierH.push(Math.min(Math.round(areaH * 0.26 * Math.max(1.0, _tsMult)), Math.round(uniformH * 1.18)));
+            tierWScale.push(1.36);
           } else if (maxDepthFound >= 2 && td === 1) {
-            tierH.push(Math.min(235, Math.round(uniformH * 1.04)));
-            tierWScale.push(1.16);
+            tierH.push(Math.min(Math.round(areaH * 0.23 * Math.max(1.0, _tsMult)), Math.round(uniformH * 1.04)));
+            tierWScale.push(1.14);
           } else {
             tierH.push(uniformH);
             tierWScale.push(1.0);
@@ -2772,7 +2776,6 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         var tierGaps = [];
         for (var tg = 0; tg < maxDepthFound; tg++) {
           if (maxDepthFound >= 2 && tg === 0) {
-            // Đời I và Đời II ngồi gần nhau hơn
             tierGaps.push(Math.max(minGapY * 0.85, Math.round(effGapY * 0.56)));
           } else {
             tierGaps.push(effGapY);
@@ -2783,9 +2786,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         for (var tgi = 0; tgi < tierGaps.length; tgi++) totalUsedH += tierGaps[tgi];
 
         var offsetX = areaLeft + (areaW - totalBaseW * S) / 2;
-        var topGap = (maxDepthFound === 0)
-          ? Math.max(0, (areaH - totalUsedH) / 2)
-          : Math.min(Math.max(0, (areaH - totalUsedH) * 0.14), Math.max(24, Math.round(areaH * 0.055)));
+        var topGap = Math.max(0, (areaH - totalUsedH) * 0.42);
         var offsetY = areaTop + topGap;
 
         var uPrimaryStarts = [], uPrimarySizes = [];
@@ -3140,13 +3141,14 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       return 'gp_print_tune_v1_' + rid;
     }
     function loadBranchTune() {
-      var def = { gapX: 14, gapY: 46, lineScale: 1.0, cardScale: 1.0, fontScale: 1.0, textOffsetY: 0, chiefStyle: 'gold_halo', chiefScale: 1.16, dateStampOn: true, dateStampText: 'Hoàn thành năm 2026', splitRootSpouse: false, rootSpouseName: '', rootSpouseNote: '', dualParents: { enabled: false, bioLabel: 'THÂN SINH', bioName: 'Cụ ông tự Phúc Hiền', adoptLabel: 'DƯỠNG DỤC', adoptName: 'Cụ ông Tạ Văn Chức', lotus: true }, customClan: { enabled: false, title: '', sub: '', theme: 'parchment' }, citation: { enabled: false, pos: 'right', size: 20, text: '' }, compact9Gen: false, packSiblings: false, genOffsets: {}, genOrient: {}, genScale: {}, genScaleX: {}, genScaleY: {}, genFontScale: {}, nodeOffsets: {}, nodeScales: {}, nodeScalesX: {}, nodeScalesY: {}, nodeOrient: {}, nodeFontScale: {}, textOverrides: {} };
+      var def = { gapX: 14, gapY: 46, lineScale: 1.0, treeScale: 1.0, cardScale: 1.0, fontScale: 1.0, textOffsetY: 0, chiefStyle: 'gold_halo', chiefScale: 1.16, dateStampOn: true, dateStampText: 'Hoàn thành năm 2026', splitRootSpouse: false, rootSpouseName: '', rootSpouseNote: '', dualParents: { enabled: false, bioLabel: 'THÂN SINH', bioName: 'Cụ ông tự Phúc Hiền', adoptLabel: 'DƯỠNG DỤC', adoptName: 'Cụ ông Tạ Văn Chức', lotus: true }, customClan: { enabled: false, title: '', sub: '', theme: 'parchment' }, citation: { enabled: false, pos: 'right', size: 20, text: '' }, compact9Gen: false, packSiblings: false, genOffsets: {}, genOrient: {}, genScale: {}, genScaleX: {}, genScaleY: {}, genFontScale: {}, nodeOffsets: {}, nodeScales: {}, nodeScalesX: {}, nodeScalesY: {}, nodeOrient: {}, nodeFontScale: {}, textOverrides: {} };
       try {
         var raw = localStorage.getItem(_tuneKey());
         if (raw) {
           var o = JSON.parse(raw);
           if (o && typeof o === 'object') {
             def.gapX = Math.max(5, Math.min(120, Number(o.gapX) || 14));
+            def.treeScale = Math.max(0.6, Math.min(1.6, Number(o.treeScale) || 1.0));
             def.gapY = Math.max(5, Math.min(260, Number(o.gapY) || 46));
             def.lineScale = Math.max(0.5, Math.min(3.0, Number(o.lineScale) || 1.0));
             def.cardScale = Math.max(0.6, Math.min(1.6, Number(o.cardScale) || 1.0));
@@ -3216,6 +3218,8 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       if ($('valGapY')) $('valGapY').textContent = t.gapY + 'px';
       if ($('prLineScale')) $('prLineScale').value = t.lineScale;
       if ($('valLineScale')) $('valLineScale').textContent = Number(t.lineScale).toFixed(1) + '×';
+      if ($('prTreeScale')) $('prTreeScale').value = t.treeScale || 1.0;
+      if ($('valTreeScale')) $('valTreeScale').textContent = Number(t.treeScale || 1.0).toFixed(2) + '×';
       if ($('prCardScale')) $('prCardScale').value = t.cardScale;
       if ($('valCardScale')) $('valCardScale').textContent = Number(t.cardScale).toFixed(2) + '×';
       if ($('prFontScale')) $('prFontScale').value = t.fontScale;
@@ -3319,6 +3323,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       if (field === 'gapX') { t.gapX = Math.max(5, Math.min(120, Math.round(v) || 14)); if ($('valGapX')) $('valGapX').textContent = t.gapX + 'px'; }
       else if (field === 'gapY') { t.gapY = Math.max(5, Math.min(260, Math.round(v) || 46)); if ($('valGapY')) $('valGapY').textContent = t.gapY + 'px'; }
       else if (field === 'lineScale') { t.lineScale = Math.max(0.5, Math.min(3.0, Math.round(v * 10) / 10)); if ($('valLineScale')) $('valLineScale').textContent = t.lineScale.toFixed(1) + '×'; }
+      else if (field === 'treeScale') { t.treeScale = Math.max(0.6, Math.min(1.6, Math.round(v * 100) / 100)); if ($('valTreeScale')) $('valTreeScale').textContent = t.treeScale.toFixed(2) + '×'; }
       else if (field === 'cardScale') { t.cardScale = Math.max(0.6, Math.min(1.6, Math.round(v * 100) / 100)); if ($('valCardScale')) $('valCardScale').textContent = t.cardScale.toFixed(2) + '×'; }
       else if (field === 'fontScale') { t.fontScale = Math.max(0.6, Math.min(1.8, Math.round(v * 100) / 100)); if ($('valFontScale')) $('valFontScale').textContent = t.fontScale.toFixed(2) + '×'; }
       else if (field === 'textOffsetY') { t.textOffsetY = Math.max(-30, Math.min(30, Math.round(v) || 0)); if ($('valTextOffsetY')) $('valTextOffsetY').textContent = (t.textOffsetY > 0 ? '+' : '') + t.textOffsetY + 'px'; }
