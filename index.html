@@ -7137,7 +7137,7 @@ window.__SHRINE_ART_URI__ = './assets/art_17.webp';
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v15.7"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v15.8"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {
@@ -10434,19 +10434,29 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       });
     }
 
+    let _dgSubmitting = false; // [UPDATED] v15.8 Chống bấm đúp & gửi kèm accessCode
     function handleContribution(e) {
       e.preventDefault();
+      if (_dgSubmitting) return;
+      const soTien = parseMoney(document.getElementById('dgTien').value);
+      if (soTien < 0) return toast('Số tiền đóng góp không được âm!', 'warn');
+      const btn = e.target.querySelector('button[type="submit"]');
+      _dgSubmitting = true;
+      if (btn) btn.disabled = true;
+      const unlockBtn = () => { _dgSubmitting = false; if (btn) btn.disabled = false; };
+      const accessCode = (typeof getSavedFamilyCode === 'function' ? getSavedFamilyCode() : '') || sessionStorage.getItem('hota_code') || localStorage.getItem('hota_code') || '';
       showLoad(true, 'Đang gửi đóng góp...');
       google.script.run.withSuccessHandler(r => {
         showLoad(false);
+        unlockBtn();
         if (r && r.success) { e.target.reset(); document.getElementById('dgTienWords').textContent=''; toast(r.message); loadAll(); }
         else toast(r ? r.error : 'Gửi thất bại!');
-      }).withFailureHandler(err => { showLoad(false); toast('Lỗi: ' + err.message); })
+      }).withFailureHandler(err => { showLoad(false); unlockBtn(); toast('Lỗi: ' + err.message); })
       .submitContribution({
         loai: document.getElementById('dgLoai').value, nguoiGui: document.getElementById('dgName').value.trim(),
-        sdt: document.getElementById('dgSdt').value.trim(), soTien: parseMoney(document.getElementById('dgTien').value),
+        sdt: document.getElementById('dgSdt').value.trim(), soTien: soTien,
         noiDung: document.getElementById('dgNote').value.trim()
-      });
+      }, accessCode);
     }
 
     function approveDG(ma, isFin) {
@@ -12364,25 +12374,33 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           renderLuuBut();
           toast(r.message);
         } else toast(r ? r.error : 'Không thể thắp hương lúc này.');
-      }).withFailureHandler(e => toast('Lỗi: ' + e.message)).lightIncense();
+      }).withFailureHandler(e => toast('Lỗi: ' + e.message)).lightIncense((typeof getSavedFamilyCode === 'function' ? getSavedFamilyCode() : '') || sessionStorage.getItem('hota_code') || localStorage.getItem('hota_code') || ''); // [UPDATED] v15.8
     }
 
+    let _lbSubmitting = false; // [UPDATED] v15.8 Chống bấm đúp & gửi kèm accessCode
     function handleSubmitLuuBut(e) {
       e.preventDefault();
+      if (_lbSubmitting) return;
       const hoTen = (document.getElementById('lbHoTen').value || '').trim();
       const chi = (document.getElementById('lbChi').value || '').trim();
       const noiDung = (document.getElementById('lbNoiDung').value || '').trim();
       if (!hoTen || !noiDung) return toast('Vui lòng nhập đầy đủ Họ tên và Lời lưu bút!');
+      const btn = e.target.querySelector('button[type="submit"]');
+      _lbSubmitting = true;
+      if (btn) btn.disabled = true;
+      const unlockBtn = () => { _lbSubmitting = false; if (btn) btn.disabled = false; };
+      const accessCode = (typeof getSavedFamilyCode === 'function' ? getSavedFamilyCode() : '') || sessionStorage.getItem('hota_code') || localStorage.getItem('hota_code') || '';
       showLoad(true, 'Đang ghi lưu bút...');
       google.script.run.withSuccessHandler(r => {
         showLoad(false);
+        unlockBtn();
         if (r && r.success) {
           e.target.reset();
           toast(r.message);
           loadAll();
         } else toast(r ? r.error : 'Lỗi gửi lưu bút!');
-      }).withFailureHandler(err => { showLoad(false); toast('Lỗi: ' + err.message); })
-      .submitLuuBut({ hoTen, chi, noiDung, loai: 'Lưu bút tưởng nhớ' });
+      }).withFailureHandler(err => { showLoad(false); unlockBtn(); toast('Lỗi: ' + err.message); })
+      .submitLuuBut({ hoTen, chi, noiDung, loai: 'Lưu bút tưởng nhớ' }, accessCode);
     }
 
 
@@ -12808,7 +12826,7 @@ function saveDauReForm() {
       } else {
         toast((res && res.error) || 'Lỗi lưu Dâu – Rể.', 'err');
       }
-    }).saveDauReRecord(rec, pin);
+    }).withFailureHandler(err => { showLoad(false); toast('Lỗi mạng khi lưu Dâu – Rể: ' + (err && err.message ? err.message : err), 'err'); }).saveDauReRecord(rec, pin); // [UPDATED] v15.8
   });
 }
 
@@ -12823,7 +12841,7 @@ function removeDauRe(maDR) {
       } else {
         toast((res && res.error) || 'Không xóa được.', 'err');
       }
-    }).deleteDauReRecord(maDR, pin);
+    }).withFailureHandler(err => { showLoad(false); toast('Lỗi mạng khi xóa Dâu – Rể: ' + (err && err.message ? err.message : err), 'err'); }).deleteDauReRecord(maDR, pin); // [UPDATED] v15.8
   });
 }
 
