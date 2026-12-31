@@ -1530,7 +1530,7 @@
               </span>
               <span class="cqb-metric-pill">
                 <label for="cqbInpFont">Chữ</label>
-                <input type="number" id="cqbInpFont" class="cqb-metric-inp" min="50" max="220" step="5" value="100" onchange="cqbApplyExactMetric('font', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}">
+                <input type="number" id="cqbInpFont" class="cqb-metric-inp" min="50" max="350" step="5" value="100" onchange="cqbApplyExactMetric('font', this.value)" onkeydown="if(event.key==='Enter'){this.blur();}">
                 <span class="cqb-metric-unit" id="cqbUnitFont">% • 0pt</span>
               </span>
               <span class="cqb-metric-pill">
@@ -4634,7 +4634,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           var _tAnc = loadBranchTune();
           var _aGenFS = (_tAnc.genFontScale && Number(_tAnc.genFontScale[n.depth])) || 1.0;
           var _aNodeFS = (m && m.id && _tAnc.nodeFontScale && Number(_tAnc.nodeFontScale[m.id])) || 1.0;
-          var _aFS = Math.max(0.50, Math.min(2.2, (Number(_tAnc.fontScale) || 1.0) * _aGenFS * _aNodeFS));
+          var _aFS = Math.max(0.50, Math.min(3.50, (Number(_tAnc.fontScale) || 1.0) * _aGenFS * _aNodeFS));
           var _aOffY = (Number(_tAnc.textOffsetY) || 0) * 0.6;
           var _aDoi = Math.max(0, Number(m.doi) - (window._gpBranchDoiOffset || 0));
           var _aGenLbl = (_aDoi === 0 || m.mauThe === 'To') ? 'CỤ THỦY TỔ' : toRomanGen(_aDoi);
@@ -4645,7 +4645,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           ctx.save();
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
-          var _nFsA = Math.max(11, Math.min(28, Math.round(_inH * 0.21 * _aFS)));
+          var _nFsA = Math.max(11, Math.min(Math.round(_inH * 0.65), Math.round(_inH * 0.24 * _aFS)));
           ctx.font = '800 ' + _nFsA + 'px ' + SERIF;
           var _nLinesA = wrapText(ctx, _aName, _inW, 3);
           while ((_nLinesA.some(function(l){ return l.indexOf('…') !== -1; }) || _nLinesA.length > 3) && _nFsA > 8.5) {
@@ -4710,7 +4710,8 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
             var _tChief = loadBranchTune();
             var _cGenFS = (_tChief.genFontScale && Number(_tChief.genFontScale[n.depth])) || 1.0;
             var _cNodeFS = (m && m.id && _tChief.nodeFontScale && Number(_tChief.nodeFontScale[m.id])) || 1.0;
-            var _fScaleC = Math.max(0.50, Math.min(2.2, (Number(_tChief.fontScale) || 1.0) * _cGenFS * _cNodeFS));
+            // [UPDATED] v16.0.15: Gỡ trần cứng 28px trên thẻ Đời 1 / Trưởng nhánh để tăng cỡ chữ thoải mái tới 350%
+            var _fScaleC = Math.max(0.50, Math.min(3.50, (Number(_tChief.fontScale) || 1.0) * _cGenFS * _cNodeFS));
             var _tOffC = Number(loadBranchTune().textOffsetY) || 0;
             var _dCardC = Math.max(1, Number(m.doi) - (window._gpBranchDoiOffset || 0));
             var _genLblC = toRomanGen(_dCardC);
@@ -4723,19 +4724,20 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             // Nhãn ĐỜI
-            var _gFs = Math.max(9, Math.min(18, Math.round(_innerH * 0.17 * _fScaleC)));
+            var _gFs = Math.max(9, Math.min(Math.round(_innerH * 0.24), Math.round(_innerH * 0.17 * _fScaleC)));
             ctx.font = '800 ' + _gFs + 'px ' + SERIF;
             ctx.fillStyle = _subCol;
             ctx.fillText('• ' + _genLblC + ' •', n.x, _innerTop + _innerH * 0.09 + _tOffC * 0.3);
-            // Tên Cụ trưởng lớn sắc nét
-            var _nFs = Math.max(12, Math.min(28, Math.round(_innerH * 0.245 * _fScaleC)));
+            // Tên Cụ trưởng lớn sắc nét (không còn khóa cứng ở 28px)
+            var _nFs = Math.max(12, Math.min(Math.round(_innerH * 0.72), Math.round(_innerH * 0.26 * _fScaleC)));
             ctx.font = '800 ' + _nFs + 'px ' + SERIF;
             var _nLines = wrapText(ctx, _nameC, _innerW, 3);
-            while ((_nLines.some(function(l){ return l.indexOf('…') !== -1; }) || _nLines.length > 3) && _nFs > 9) {
+            while ((_nLines.some(function(l){ return l.indexOf('…') !== -1; }) || _nLines.length > 3 || (_nLines.length * _nFs * 1.12 > _innerH * 0.72)) && _nFs > 9) {
               _nFs -= 0.8;
               ctx.font = '800 ' + _nFs + 'px ' + SERIF;
               _nLines = wrapText(ctx, _nameC, _innerW, 3);
             }
+            n._renderedFontPx = _nFs;
             ctx.fillStyle = _txtCol;
             if (!_isGoldBg && !_fastMobilePreview) { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 3; }
             var _nBlockY = _innerCy + (_subC ? _innerH * 0.02 : _innerH * 0.06) + _tOffC * 0.5;
@@ -4745,7 +4747,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
             }
             ctx.shadowColor = 'transparent';
             if (_subC) {
-              var _sFs = Math.max(9, Math.min(18, Math.round(_innerH * 0.16 * _fScaleC)));
+              var _sFs = Math.max(9, Math.min(Math.round(_innerH * 0.22), Math.round(_innerH * 0.16 * _fScaleC)));
               ctx.font = 'italic 600 ' + _sFs + 'px ' + SERIF;
               ctx.fillStyle = _subCol;
               ctx.fillText(_subC, n.x, _innerTop + _innerH * 0.91 + _tOffC * 0.3, _innerW);
@@ -5123,7 +5125,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           var _tV = loadBranchTune();
           var _vGenFS = (_tV.genFontScale && Number(_tV.genFontScale[n.depth])) || 1.0;
           var _vNodeFS = (n.m && n.m.id && _tV.nodeFontScale && Number(_tV.nodeFontScale[n.m.id])) || 1.0;
-          var _fScaleCard = Math.max(0.45, Math.min(2.4, (Number(_tV.fontScale) || 1.0) * _vGenFS * _vNodeFS));
+          var _fScaleCard = Math.max(0.45, Math.min(3.50, (Number(_tV.fontScale) || 1.0) * _vGenFS * _vNodeFS));
           var drawNameSz = L.nameSz * _fScaleCard;
           ctx.font = '700 ' + drawNameSz + 'px ' + SERIF;
           while (ctx.measureText(vTxt).width > vTextMax && drawNameSz > 4.0) {
@@ -5154,7 +5156,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           var _tTuneH = loadBranchTune();
           var _hGenFS = (_tTuneH.genFontScale && Number(_tTuneH.genFontScale[n.depth])) || 1.0;
           var _hNodeFS = (m && m.id && _tTuneH.nodeFontScale && Number(_tTuneH.nodeFontScale[m.id])) || 1.0;
-          var _hTotalFS = Math.max(0.50, Math.min(2.60, (Number(_tTuneH.fontScale) || 1.0) * _hGenFS * _hNodeFS));
+          var _hTotalFS = Math.max(0.50, Math.min(3.50, (Number(_tTuneH.fontScale) || 1.0) * _hGenFS * _hNodeFS));
           var _hNameSz = Math.max(4.5, (L.baseNameSz || L.nameSz) * _hTotalFS);
           var _hDetSz = Math.max(4.2, (L.baseDetSz || L.detSz) * _hTotalFS);
           var _botLimit = y + ch - (L.botPad || 4) - _liveDecRes;
@@ -6621,7 +6623,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         var t = loadBranchTune();
         t.nodeFontScale = t.nodeFontScale || {};
         var cur = Number(t.nodeFontScale[node.m.id]) || 1.0;
-        t.nodeFontScale[node.m.id] = Math.round(Math.max(0.50, Math.min(2.50, cur + delta)) * 100) / 100;
+        t.nodeFontScale[node.m.id] = Math.round(Math.max(0.50, Math.min(3.50, cur + delta)) * 100) / 100;
         saveBranchTune(t);
         scheduleRender(false);
       };
@@ -6633,7 +6635,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         var t = loadBranchTune();
         t.genFontScale = t.genFontScale || {};
         var cur = Number(t.genFontScale[node.depth]) || 1.0;
-        t.genFontScale[node.depth] = Math.round(Math.max(0.50, Math.min(2.50, cur + delta)) * 100) / 100;
+        t.genFontScale[node.depth] = Math.round(Math.max(0.50, Math.min(3.50, cur + delta)) * 100) / 100;
         saveBranchTune(t);
         renderGenOffsetControls(APP.lastLevelsCount || 0, t);
         scheduleRender(false);
@@ -6642,7 +6644,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         var node = _getNodeById(APP.selectedNodeId);
         if (!node || !node.m) return;
         var pct = Math.round(Number(rawPct) || 100);
-        var maxPct = (kind === 'h') ? 240 : 220;
+        var maxPct = (kind === 'font') ? 350 : ((kind === 'h') ? 240 : 220);
         pct = Math.max(50, Math.min(maxPct, pct));
         var val = Math.round(pct) / 100;
         pushUndoSnapshot();
