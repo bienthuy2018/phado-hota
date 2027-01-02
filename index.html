@@ -984,7 +984,7 @@
       }
     }
 
-    /* [UPDATED] v16.0.23: Nâng cấp toàn diện giao diện Phả Ký & Lịch Sử Dòng Họ */
+    /* [UPDATED] v16.0.24: Nguyên mẫu Bìa Ngọc Phả Sơn Son Thếp Vàng & Mục Lục Phả Ký 2 cột */
     #tab-history .history-shell {
       max-width: 880px;
       margin: 0 auto;
@@ -992,145 +992,252 @@
     #tab-history .history-hero {
       position: relative;
       text-align: center;
-      padding: 26px 24px 20px;
-      background: radial-gradient(circle at 50% 0%, rgba(212, 168, 67, 0.16), rgba(122, 28, 28, 0.05) 65%, rgba(255, 251, 240, 0.92));
-      border: 1.5px solid var(--gold);
-      border-radius: 14px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 20px rgba(84, 34, 20, 0.08);
+      padding: 32px 44px 26px;
+      background: radial-gradient(ellipse at 50% 0%, #8E1E1E 0%, #631111 60%, #420808 100%);
+      border: 2px solid #D4A843;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      box-shadow: 0 10px 26px rgba(58, 12, 12, 0.28), inset 0 0 36px rgba(0, 0, 0, 0.25);
       overflow: hidden;
     }
     #tab-history .history-hero::before {
       content: '';
       position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(122, 28, 28, 0.22);
-      border-radius: 10px;
+      inset: 7px;
+      border: 1px solid rgba(244, 213, 141, 0.52);
+      border-radius: 3px;
       pointer-events: none;
     }
+    #tab-history .history-hero::after {
+      content: '';
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(244, 213, 141, 0.22);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    #tab-history .hist-fret-corner {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      opacity: 0.78;
+      pointer-events: none;
+      z-index: 2;
+    }
+    #tab-history .hist-fret-tl { top: 10px; left: 10px; }
+    #tab-history .hist-fret-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    #tab-history .hist-fret-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    #tab-history .hist-fret-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
+    #tab-history .hist-hero-seal {
+      position: absolute;
+      right: 26px;
+      bottom: 20px;
+      width: 44px;
+      height: 44px;
+      border: 2px solid rgba(232, 185, 92, 0.82);
+      background: rgba(162, 24, 24, 0.88);
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 1px;
+      color: #FCE29B;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(252, 226, 155, 0.35);
+      z-index: 2;
+      user-select: none;
+    }
     #tab-history .history-hero-eyebrow {
+      position: relative;
+      z-index: 2;
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 11.5px;
-      letter-spacing: 2.2px;
+      gap: 12px;
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 12.5px;
+      letter-spacing: 2.8px;
       text-transform: uppercase;
-      color: var(--red-son);
+      color: #F2D27E;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 10px;
     }
     #tab-history .history-hero-eyebrow::before,
     #tab-history .history-hero-eyebrow::after {
       content: '';
       display: inline-block;
-      width: 28px;
-      height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--gold));
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #E6C167);
     }
     #tab-history .history-hero-eyebrow::after {
-      background: linear-gradient(90deg, var(--gold), transparent);
+      background: linear-gradient(90deg, #E6C167, transparent);
     }
     #tab-history .history-couplet {
-      font-family: 'Noto Serif', serif;
-      font-size: clamp(17px, 2.7vw, 24px);
+      position: relative;
+      z-index: 2;
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: clamp(16px, 2.3vw, 23px);
       font-weight: 700;
-      color: var(--red-son);
+      color: #FCE49D;
       letter-spacing: 0.4px;
-      line-height: 1.38;
-      margin: 6px 0 8px;
+      line-height: 1.36;
+      text-shadow: 0 2px 6px rgba(24, 4, 4, 0.72);
+      margin: 2px 0 12px;
     }
-    #tab-history .history-sub {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-    }
-    #tab-history .history-hero-bar {
-      display: inline-flex;
+    #tab-history .hist-hero-ornament {
+      position: relative;
+      z-index: 2;
+      display: flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
       gap: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(176, 134, 54, 0.45);
+      margin: 0 auto 10px;
+      color: #E2BD65;
+      font-size: 12px;
+    }
+    #tab-history .hist-hero-ornament span {
+      width: 78px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(230, 193, 103, 0.75), transparent);
+    }
+    #tab-history .history-sub {
       position: relative;
-      z-index: 1;
+      z-index: 2;
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 14.5px;
+      color: #F0DFB8;
+      letter-spacing: 0.3px;
     }
-    #tab-history .history-count-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      background: rgba(255, 251, 240, 0.78);
-      border: 1px solid rgba(176, 134, 54, 0.4);
-      border-radius: 999px;
-      padding: 4px 12px;
+    #tab-history .history-chronicle-box {
+      position: relative;
+      background: var(--card-bg, #FCF8EE);
+      border: 1.5px solid var(--border-wood);
+      border-radius: 5px;
+      padding: 22px 24px 24px;
+      box-shadow: 0 4px 16px rgba(68, 42, 20, 0.08);
     }
-    #tab-history .history-print-btn {
-      min-height: 30px;
-      padding: 4px 12px;
-      font-size: 12px;
-      border-radius: 999px;
+    #tab-history .history-chronicle-box::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(200, 157, 60, 0.3);
+      border-radius: 3px;
+      pointer-events: none;
     }
     #tab-history .history-section-head {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1.5px solid rgba(122, 28, 28, 0.18);
     }
-    #tab-history .history-toc {
+    #tab-history .history-section-actions {
       display: flex;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 7px;
-      margin: 0 0 18px;
-      padding: 10px 12px;
-      background: rgba(122, 28, 28, 0.035);
-      border: 1px solid rgba(176, 134, 54, 0.35);
-      border-radius: 10px;
+      gap: 8px;
     }
-    #tab-history .history-toc:empty {
+    #tab-history .history-count-text {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+    #tab-history .history-print-btn {
+      min-height: 30px;
+      padding: 4px 12px;
+      font-size: 12px;
+      border-radius: 4px;
+      border: 1px solid #C8A45D;
+      background: #F8F0DC;
+      color: var(--red-son);
+      font-weight: 600;
+    }
+    #tab-history .history-toc-wrap {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, #F6EEDB, #FAF4E6);
+      border: 1px solid #D4B97E;
+      border-radius: 4px;
+      padding: 13px 16px 15px;
+      margin-bottom: 22px;
+    }
+    #tab-history .history-toc-wrap:empty {
       display: none;
     }
-    #tab-history .history-toc-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(176, 134, 54, 0.48);
-      background: var(--card-bg, #FFFBF0);
-      color: var(--ink);
+    #tab-history .history-toc-heading {
+      text-align: center;
+      font-family: 'Noto Serif', Georgia, serif;
       font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
-      max-width: 100%;
-    }
-    #tab-history .history-toc-chip:hover {
-      background: rgba(122, 28, 28, 0.09);
-      border-color: var(--red-son);
-      color: var(--red-son);
-      transform: translateY(-1px);
-    }
-    #tab-history .history-toc-num {
-      font-family: 'Noto Serif', serif;
       font-weight: 700;
+      letter-spacing: 2.2px;
       color: var(--red-son);
-      font-size: 11.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    #tab-history .history-toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 22px;
+    }
+    #tab-history .history-toc-item {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dotted #C6AD76;
+      padding: 5px 4px;
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    #tab-history .history-toc-item:hover {
+      background: rgba(122, 28, 28, 0.05);
+      color: var(--red-son);
+    }
+    #tab-history .history-toc-roman {
+      flex: 0 0 auto;
+      min-width: 24px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 12px;
+      color: #FCF2D4;
+      background: var(--red-son);
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      padding: 0 4px;
+      line-height: 1.45;
     }
     #tab-history .history-toc-label {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 210px;
+      flex: 1 1 auto;
+      font-weight: 600;
+      line-height: 1.38;
+    }
+    #tab-history .history-toc-arrow {
+      flex: 0 0 auto;
+      color: #A88438;
+      font-size: 14px;
     }
     #tab-history .history-timeline {
       position: relative;
+      z-index: 1;
       padding-left: 44px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     #tab-history .history-timeline::before {
       content: '';
@@ -1139,17 +1246,17 @@
       top: 14px;
       bottom: 18px;
       width: 2px;
-      background: linear-gradient(180deg, var(--red-son), var(--gold) 70%, rgba(200, 157, 60, 0.35));
-      opacity: 0.7;
+      background: linear-gradient(180deg, var(--red-son), var(--gold) 75%, rgba(200, 157, 60, 0.3));
+      opacity: 0.85;
     }
     #tab-history .history-card {
       position: relative;
-      background: var(--card-bg, #FFFBF0);
-      border: 1px solid var(--border-wood);
-      border-radius: 12px;
-      padding: 18px 22px 15px;
+      background: #FFFDF7;
+      border: 1px solid #D3BC8C;
+      border-radius: 4px;
+      padding: 18px 22px 14px;
       margin-bottom: 18px;
-      box-shadow: 0 3px 10px rgba(44, 30, 20, 0.06);
+      box-shadow: 0 2px 8px rgba(56, 36, 18, 0.05);
       transition: box-shadow 0.2s ease, border-color 0.2s ease;
       scroll-margin-top: 76px;
     }
@@ -1157,8 +1264,8 @@
       display: none !important;
     }
     #tab-history .history-card:hover {
-      box-shadow: 0 6px 18px rgba(84, 34, 20, 0.1);
-      border-color: rgba(176, 134, 54, 0.75);
+      box-shadow: 0 5px 16px rgba(84, 34, 20, 0.1);
+      border-color: #C89D3C;
     }
     #tab-history .history-num {
       position: absolute;
@@ -1167,51 +1274,99 @@
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #9A2525, #6E1616);
-      color: #FBE6A6;
+      background: linear-gradient(145deg, #8F1E1E, #5B0F0F);
+      color: #FCE39E;
       border: 2px solid var(--gold);
-      box-shadow: 0 2px 6px rgba(90, 20, 20, 0.25);
+      box-shadow: 0 2px 5px rgba(74, 11, 11, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Noto Serif', serif;
+      font-family: 'Noto Serif', Georgia, serif;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.2px;
       z-index: 2;
     }
     #tab-history .history-card.is-origin {
-      border: 1.5px solid var(--gold);
+      border: 1.5px solid #C89D3C;
       border-left: 4px solid var(--red-son);
-      background: linear-gradient(180deg, rgba(212, 168, 67, 0.09), rgba(255, 251, 240, 0.98) 55%);
-      box-shadow: 0 5px 16px rgba(122, 28, 28, 0.09);
+      background: linear-gradient(180deg, #FBF4E2, #FFFDF7 45%);
     }
     #tab-history .history-card.is-origin .history-body::first-letter {
       float: left;
-      font-family: 'Noto Serif', serif;
-      font-size: 2.55em;
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 2.6em;
       line-height: 0.88;
       padding: 4px 8px 0 0;
       color: var(--red-son);
       font-weight: 700;
     }
+    #tab-history .history-era {
+      display: inline-block;
+      background: transparent;
+      border: none;
+      border-bottom: 1.5px solid rgba(200, 157, 60, 0.68);
+      border-radius: 0;
+      padding: 0 0 2px;
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      color: var(--red-son);
+    }
+    #tab-history .history-title {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 18.5px;
+      line-height: 1.38;
+      color: var(--red-son);
+      margin: 5px 0 9px;
+    }
+    #tab-history .history-body {
+      font-family: 'Noto Serif', Georgia, serif;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--ink);
+      white-space: pre-line;
+      text-align: justify;
+    }
+    #tab-history .history-body.is-clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    #tab-history .history-toggle-btn {
+      margin-top: 8px;
+      background: transparent;
+      border: 1px solid rgba(176, 134, 54, 0.55);
+      color: var(--red-son);
+      border-radius: 4px;
+      padding: 3px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      position: relative;
+      z-index: 1;
+    }
     #tab-history .history-card.is-precept {
-      border: 1.5px solid var(--gold);
-      background: radial-gradient(circle at 50% 0%, rgba(212, 168, 67, 0.14), rgba(122, 28, 28, 0.03) 70%, #FFFBF0);
-      padding: 22px 24px 16px;
+      border: 1.5px solid #C89D3C;
+      background: radial-gradient(circle at 50% 0%, #F8EBC9, #FCF7EA 68%);
       text-align: center;
+      padding: 22px 26px 16px;
     }
     #tab-history .history-card.is-precept::after {
       content: '';
       position: absolute;
       inset: 5px;
-      border: 1px dashed rgba(176, 134, 54, 0.45);
-      border-radius: 8px;
+      border: 1px solid rgba(122, 28, 28, 0.24);
+      border-radius: 2px;
       pointer-events: none;
     }
     #tab-history .history-card.is-precept .history-num {
-      background: linear-gradient(145deg, #D4A843, #A37820);
-      color: #4A1111;
+      background: linear-gradient(145deg, #D9AF4A, #9C721D);
+      color: #450909;
       border-color: var(--red-son);
     }
     #tab-history .history-card.is-precept .history-card-head {
@@ -1225,15 +1380,15 @@
       top: 0;
     }
     #tab-history .history-card.is-precept .history-title {
-      font-size: 19px;
+      font-size: 20px;
       margin: 8px 0 10px;
       position: relative;
       z-index: 1;
     }
     #tab-history .history-card.is-precept .history-body {
-      font-family: 'Noto Serif', serif;
+      text-align: center;
       font-style: italic;
-      font-size: 15px;
+      font-size: 15.5px;
       max-width: 680px;
       margin: 0 auto;
       position: relative;
@@ -1241,114 +1396,71 @@
     }
     #tab-history .history-card.is-precept .history-meta {
       justify-content: center;
-      gap: 18px;
+      gap: 20px;
       position: relative;
       z-index: 1;
-    }
-    #tab-history .history-title {
-      font-family: 'Noto Serif', serif;
-      font-size: 18px;
-      line-height: 1.4;
-      color: var(--red-son);
-      margin: 6px 0 10px;
-    }
-    #tab-history .history-body {
-      font-size: 15px;
-      line-height: 1.82;
-      color: var(--ink);
-      white-space: pre-line;
-      text-align: justify;
-      hyphens: auto;
-    }
-    #tab-history .history-card.is-precept .history-body {
-      text-align: center;
-    }
-    #tab-history .history-body.is-clamped {
-      display: -webkit-box;
-      -webkit-line-clamp: 5;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    #tab-history .history-toggle-btn {
-      margin-top: 8px;
-      background: transparent;
-      border: 1px solid rgba(176, 134, 54, 0.5);
-      color: var(--red-son);
-      border-radius: 999px;
-      padding: 3px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      position: relative;
-      z-index: 1;
-    }
-    #tab-history .history-toggle-btn:hover {
-      background: rgba(122, 28, 28, 0.08);
     }
     #tab-history .history-card.history-card-flash {
       animation: histCardPulse 1.15s ease;
     }
     @keyframes histCardPulse {
-      0% { box-shadow: 0 0 0 0 rgba(212, 168, 67, 0.75); border-color: var(--red-son); }
+      0% { box-shadow: 0 0 0 0 rgba(212, 168, 67, 0.78); border-color: var(--red-son); }
       50% { box-shadow: 0 0 0 8px rgba(212, 168, 67, 0.18); border-color: var(--gold); }
-      100% { box-shadow: 0 3px 10px rgba(44, 30, 20, 0.06); }
+      100% { box-shadow: 0 2px 8px rgba(56, 36, 18, 0.05); }
     }
-    body.dark-mode #tab-history .history-hero {
-      background: radial-gradient(circle at 50% 0%, rgba(212, 168, 67, 0.18), rgba(43, 31, 23, 0.96) 72%);
-      border-color: rgba(212, 168, 67, 0.65);
+    body.dark-mode #tab-history .history-chronicle-box {
+      background: #231912;
+      border-color: rgba(212, 168, 67, 0.45);
     }
-    body.dark-mode #tab-history .history-hero::before {
-      border-color: rgba(212, 168, 67, 0.25);
+    body.dark-mode #tab-history .history-print-btn {
+      background: #332319;
+      color: #F4D58D;
+      border-color: rgba(212, 168, 67, 0.48);
     }
-    body.dark-mode #tab-history .history-hero-eyebrow,
-    body.dark-mode #tab-history .history-couplet,
-    body.dark-mode #tab-history .history-toc-num,
+    body.dark-mode #tab-history .history-toc-wrap {
+      background: #2B1F17;
+      border-color: rgba(212, 168, 67, 0.38);
+    }
+    body.dark-mode #tab-history .history-toc-heading,
+    body.dark-mode #tab-history .history-era,
     body.dark-mode #tab-history .history-toggle-btn {
       color: #F4D58D;
     }
-    body.dark-mode #tab-history .history-count-pill {
-      background: rgba(43, 31, 23, 0.85);
-      color: #E2D2B8;
-      border-color: rgba(212, 168, 67, 0.35);
-    }
-    body.dark-mode #tab-history .history-toc {
-      background: rgba(212, 168, 67, 0.06);
-      border-color: rgba(212, 168, 67, 0.28);
-    }
-    body.dark-mode #tab-history .history-toc-chip {
-      background: #2B1F17;
+    body.dark-mode #tab-history .history-toc-item {
       color: #EFE2CC;
+      border-bottom-color: rgba(212, 168, 67, 0.35);
+    }
+    body.dark-mode #tab-history .history-card {
+      background: #2B1F17;
       border-color: rgba(212, 168, 67, 0.35);
     }
     body.dark-mode #tab-history .history-card.is-origin {
-      background: linear-gradient(180deg, rgba(212, 168, 67, 0.12), #2B1F17 55%);
+      background: linear-gradient(180deg, rgba(212, 168, 67, 0.12), #2B1F17 48%);
       border-left-color: #D4A843;
     }
     body.dark-mode #tab-history .history-card.is-origin .history-body::first-letter {
       color: #F4D58D;
     }
     body.dark-mode #tab-history .history-card.is-precept {
-      background: radial-gradient(circle at 50% 0%, rgba(212, 168, 67, 0.14), #2B1F17 75%);
+      background: radial-gradient(circle at 50% 0%, rgba(212, 168, 67, 0.15), #2B1F17 72%);
     }
     @media (max-width: 680px) {
       #tab-history .history-hero {
-        padding: 18px 14px 14px;
+        padding: 22px 16px 18px;
       }
-      #tab-history .history-toc {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding: 8px 10px;
+      #tab-history .hist-fret-corner {
+        width: 24px;
+        height: 24px;
       }
-      #tab-history .history-toc::-webkit-scrollbar {
+      #tab-history .hist-hero-seal {
         display: none;
       }
-      #tab-history .history-toc-chip {
-        flex: 0 0 auto;
+      #tab-history .history-chronicle-box {
+        padding: 16px 12px 18px;
+      }
+      #tab-history .history-toc-grid {
+        grid-template-columns: 1fr;
+        gap: 6px;
       }
       #tab-history .history-timeline {
         padding-left: 32px;
@@ -1383,7 +1495,7 @@
       body.printing-history .tab-pane:not(#tab-history),
       body.printing-history #tet2027Fab,
       body.printing-history #tet2027PetalsCanvas,
-      body.printing-history .history-toc,
+      body.printing-history .history-toc-wrap,
       body.printing-history .history-print-btn,
       body.printing-history .history-toggle-btn,
       body.printing-history .edit-only {
@@ -1406,7 +1518,6 @@
         overflow: visible !important;
       }
     }
-
   </style>
   <!-- [UPDATED] PWA GitHub Pages -->
   <meta name="theme-color" content="#580C0C"><!-- [UPDATED] -->
@@ -1483,7 +1594,7 @@
         <div>
           <div class="hd-title-stack"><!-- [UPDATED] -->
             <h1 id="hdTitle">PHẢ ĐỒ HỌ TẠ</h1>
-            <div class="hd-ver-row"><span id="hdVerBadge" class="hd-ver-badge">v16.0.23</span><!-- [UPDATED] v12.22 --><!-- [UPDATED] v12.10 --><!-- [UPDATED] v12.8 --><!-- [UPDATED] v12.7 --></div><!-- [UPDATED] v12.1 -->
+            <div class="hd-ver-row"><span id="hdVerBadge" class="hd-ver-badge">v16.0.24</span><!-- [UPDATED] v12.22 --><!-- [UPDATED] v12.10 --><!-- [UPDATED] v12.8 --><!-- [UPDATED] v12.7 --></div><!-- [UPDATED] v12.1 -->
           </div>
         </div>
       </div>
@@ -1896,25 +2007,32 @@
 
 
     <!-- 1B. LỊCH SỬ DÒNG HỌ -->
-    <!-- [UPDATED] v16.0.23: Nâng cấp bố cục Phả Ký chuẩn đọc, mục lục nhảy nhanh, số La Mã và nút In Phả Ký -->
+    <!-- [UPDATED] v16.0.24: Nguyên mẫu Bìa Ngọc Phả Sơn Son Thếp Vàng & Mục Lục Phả Ký 2 cột -->
     <section id="tab-history" class="tab-pane">
       <div class="history-shell">
         <div class="history-hero">
+          <svg class="hist-fret-corner hist-fret-tl" viewBox="0 0 36 36" fill="none" stroke="#E6C167" stroke-width="1.6" aria-hidden="true"><path d="M2 34V2h32M8 28V8h20M14 22v-8h8"/></svg>
+          <svg class="hist-fret-corner hist-fret-tr" viewBox="0 0 36 36" fill="none" stroke="#E6C167" stroke-width="1.6" aria-hidden="true"><path d="M2 34V2h32M8 28V8h20M14 22v-8h8"/></svg>
+          <svg class="hist-fret-corner hist-fret-bl" viewBox="0 0 36 36" fill="none" stroke="#E6C167" stroke-width="1.6" aria-hidden="true"><path d="M2 34V2h32M8 28V8h20M14 22v-8h8"/></svg>
+          <svg class="hist-fret-corner hist-fret-br" viewBox="0 0 36 36" fill="none" stroke="#E6C167" stroke-width="1.6" aria-hidden="true"><path d="M2 34V2h32M8 28V8h20M14 22v-8h8"/></svg>
+          <div class="hist-hero-seal" aria-hidden="true"><span>PHẢ</span><span>KÝ</span></div>
+
           <div class="history-hero-eyebrow">Phả Ký &amp; Nguồn Cội</div>
           <div id="histCouplet" class="history-couplet">Công Đức Thiên Niên Thịnh — Tôn Hiền Vạn Đại Vinh</div>
-          <div id="histQueQuan" class="history-sub">Tổ dân phố Khả Lý Thượng, Phường Vân Hà, TP. Bắc Ninh</div>
-          <div class="history-hero-bar">
-            <span id="histCountBadge" class="history-count-pill"><i class="fa-solid fa-scroll"></i> Tư liệu dòng họ</span>
-            <button type="button" class="btn-a history-print-btn" onclick="printHistoryChronicle()" title="In toàn bộ Phả Ký ra khổ giấy A4"><i class="fa-solid fa-print"></i> In Phả Ký</button>
-          </div>
+          <div class="hist-hero-ornament" aria-hidden="true"><span></span>❖<span></span></div>
+          <div id="histQueQuan" class="history-sub">Tổ dân phố Khả Lý Thượng • Phường Vân Hà • TP. Bắc Ninh</div>
         </div>
 
-        <div class="antique-box">
+        <div class="history-chronicle-box">
           <div class="history-section-head">
             <h3 style="font-family:'Noto Serif',serif; color:var(--red-son); margin:0;"><i class="fa-solid fa-book-open"></i> Lịch Sử Hình Thành &amp; Phát Triển Dòng Họ</h3>
-            <button class="btn-a btn-red edit-only" onclick="openHistoryForm()"><i class="fa-solid fa-plus"></i> Thêm mốc lịch sử</button>
+            <div class="history-section-actions">
+              <span id="histCountBadge" class="history-count-text">Tư liệu dòng họ</span>
+              <button type="button" class="btn-a history-print-btn" onclick="printHistoryChronicle()" title="In toàn bộ Phả Ký ra khổ giấy A4"><i class="fa-solid fa-print"></i> In Phả Ký</button>
+              <button class="btn-a btn-red edit-only" onclick="openHistoryForm()"><i class="fa-solid fa-plus"></i> Thêm mốc lịch sử</button>
+            </div>
           </div>
-          <nav id="historyQuickNav" class="history-toc" aria-label="Mục lục giai đoạn lịch sử"></nav>
+          <nav id="historyQuickNav" class="history-toc-wrap" aria-label="Mục lục Phả Ký"></nav>
           <div id="historyTimeline" class="history-timeline"></div>
         </div>
       </div>
@@ -2948,7 +3066,7 @@ window.__SHRINE_ART_URI__ = './assets/art_17.webp';
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v16.0.23"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v16.0.24"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {
@@ -4943,9 +5061,9 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
       if (!box) return;
       const list = Array.isArray(DB.history) ? DB.history : [];
       if (badge) {
-        badge.innerHTML = list.length
-          ? `<i class="fa-solid fa-scroll"></i> ${list.length} mốc tư liệu phả ký`
-          : `<i class="fa-solid fa-scroll"></i> Chưa có tư liệu`;
+        badge.textContent = list.length
+          ? (list.length + ' chương tư liệu')
+          : 'Chưa có tư liệu';
       }
       if (!list.length) {
         if (toc) toc.innerHTML = '';
@@ -4960,11 +5078,12 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
 
       if (toc) {
         toc.innerHTML = list.length >= 2
-          ? list.map((item, idx) => {
+          ? `<div class="history-toc-heading">— Mục Lục Phả Ký —</div><div class="history-toc-grid">` +
+            list.map((item, idx) => {
               const roman = toHistoryRoman_(idx + 1);
-              const label = item.giaiDoan || item.tieuDe || ('Mốc ' + (idx + 1));
-              return `<button type="button" class="history-toc-chip" onclick="jumpToHistoryCard(${idx})"><span class="history-toc-num">${roman}.</span><span class="history-toc-label">${esc(label)}</span></button>`;
-            }).join('')
+              const label = item.giaiDoan || item.tieuDe || ('Chương ' + (idx + 1));
+              return `<button type="button" class="history-toc-item" onclick="jumpToHistoryCard(${idx})"><span class="history-toc-roman">${roman}</span><span class="history-toc-label">${esc(label)}</span><span class="history-toc-arrow">›</span></button>`;
+            }).join('') + `</div>`
           : '';
       }
 
@@ -4975,7 +5094,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         const rawBody = String(item.noiDung || '').trim();
         const isLong = !precept && rawBody.length > 450;
         const cardCls = 'history-card' + (origin ? ' is-origin' : '') + (precept ? ' is-precept' : '');
-        const badgeIcon = precept ? '<i class="fa-solid fa-award"></i>' : roman;
+        const badgeIcon = precept ? '✦' : roman;
         return `
         <article id="histCard-${idx}" class="${cardCls}">
           <span class="history-num" aria-hidden="true">${badgeIcon}</span>
