@@ -714,7 +714,7 @@
     @media (max-width: 768px) {
       #tet2027Fab {
         right: 12px;
-        bottom: 74px;
+        bottom: calc(84px + env(safe-area-inset-bottom, 0px));
         padding: 7px 12px;
         font-size: 12.5px;
       }
@@ -855,6 +855,121 @@
     @media print {
       #tet2027PetalsCanvas, #tet2027Fab, .tet2027-overlay { display: none !important; }
     }
+
+    /* [UPDATED] v16.0.19: Sửa Sổ dọc trên điện thoại bị dồn chữ 1 từ/dòng & đè nút (+Con/Sửa/số con) ở đời sâu */
+    @media (max-width: 680px) {
+      .vtree-wrap {
+        padding: 8px 6px !important;
+      }
+      .vtree-children {
+        margin: 5px 0 4px 5px !important;
+        padding-left: 7px !important;
+      }
+      .vtree-children > .vtree-item::before {
+        left: -7px !important;
+        width: 7px !important;
+        top: 19px !important;
+      }
+      /* Từ Đời IV trở đi nén thụt lề thật gọn để Đời VI–X vẫn rộng rãi hết màn hình điện thoại */
+      .vtree-children .vtree-children .vtree-children {
+        margin-left: 3px !important;
+        padding-left: 6px !important;
+      }
+      .vtree-children .vtree-children .vtree-children > .vtree-item::before {
+        left: -6px !important;
+        width: 6px !important;
+      }
+      .vtree-children .vtree-children .vtree-children .vtree-children {
+        margin-left: 2px !important;
+        padding-left: 4px !important;
+      }
+      .vtree-children .vtree-children .vtree-children .vtree-children > .vtree-item::before {
+        left: -4px !important;
+        width: 4px !important;
+      }
+      .vtree-row {
+        flex-wrap: wrap !important;
+        align-items: flex-start !important;
+        gap: 6px 8px !important;
+        padding: 9px 10px !important;
+        border-left-width: 5px !important;
+      }
+      .vtree-toggle, .vtree-leaf-dot {
+        width: 26px !important;
+        height: 26px !important;
+        margin-top: 1px !important;
+      }
+      .vtree-info {
+        flex: 1 1 calc(100% - 36px) !important;
+        min-width: 0 !important;
+        width: calc(100% - 36px) !important;
+      }
+      .vtree-top {
+        gap: 5px !important;
+        line-height: 1.32 !important;
+      }
+      .vtree-name {
+        font-size: 14.5px !important;
+        line-height: 1.32 !important;
+        word-break: break-word !important;
+      }
+      .vtree-sub {
+        font-size: 12.5px !important;
+        line-height: 1.38 !important;
+        margin-top: 3px !important;
+        word-break: break-word !important;
+      }
+      /* Đưa thẻ số con & nút +Con/Sửa xuống hàng dưới gọn gàng, tuyệt đối không đè lên chữ */
+      .vtree-count {
+        margin-left: 34px !important;
+        padding: 2px 9px !important;
+        font-size: 11.5px !important;
+        align-self: center !important;
+      }
+      .vtree-actions {
+        margin-left: auto !important;
+        gap: 5px !important;
+        align-self: center !important;
+      }
+      .vtree-actions .nq-btn {
+        padding: 4px 9px !important;
+        font-size: 11.5px !important;
+      }
+    }
+
+    /* [UPDATED] v16.0.20: Thu gọn chữ trên hoành phi ở mobile & khóa font-boosting để không chạm viền vàng */
+    @media (max-width: 640px) {
+      .carved-plaque-text {
+        -webkit-text-size-adjust: 100% !important;
+        text-size-adjust: 100% !important;
+      }
+      .carved-plaque.plaque-dh .carved-plaque-text {
+        top: 62% !important;
+        padding: 0 13.5% !important;
+      }
+      .carved-plaque.plaque-dh .carved-plaque-text h2 {
+        font-size: clamp(8.2px, 2.3vw, 10.6px) !important;
+        line-height: 1.06 !important;
+      }
+      .carved-plaque.plaque-dh .carved-plaque-text .plaque-sub {
+        font-size: clamp(6.0px, 1.62vw, 7.5px) !important;
+        line-height: 1.12 !important;
+        margin-top: 1px !important;
+      }
+      .carved-plaque.plaque-tq .carved-plaque-text {
+        top: 50.5% !important;
+        padding: 0 18% !important;
+      }
+      .carved-plaque.plaque-tq .carved-plaque-text h2 {
+        font-size: clamp(8.2px, 2.25vw, 10.5px) !important;
+        line-height: 1.06 !important;
+      }
+      .carved-plaque.plaque-tq .carved-plaque-text .plaque-sub {
+        font-size: clamp(5.8px, 1.58vw, 7.3px) !important;
+        line-height: 1.12 !important;
+        margin-top: 1px !important;
+      }
+    }
 </style>
   <!-- [UPDATED] PWA GitHub Pages -->
   <meta name="theme-color" content="#580C0C"><!-- [UPDATED] -->
@@ -931,7 +1046,7 @@
         <div>
           <div class="hd-title-stack"><!-- [UPDATED] -->
             <h1 id="hdTitle">PHẢ ĐỒ HỌ TẠ</h1>
-            <div class="hd-ver-row"><span id="hdVerBadge" class="hd-ver-badge">v16.0.18</span><!-- [UPDATED] v12.22 --><!-- [UPDATED] v12.10 --><!-- [UPDATED] v12.8 --><!-- [UPDATED] v12.7 --></div><!-- [UPDATED] v12.1 -->
+            <div class="hd-ver-row"><span id="hdVerBadge" class="hd-ver-badge">v16.0.21</span><!-- [UPDATED] v12.22 --><!-- [UPDATED] v12.10 --><!-- [UPDATED] v12.8 --><!-- [UPDATED] v12.7 --></div><!-- [UPDATED] v12.1 -->
           </div>
         </div>
       </div>
@@ -1354,7 +1469,7 @@
       <div class="antique-box">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <h3 style="font-family:'Noto Serif',serif; color:var(--red-son);"><i class="fa-solid fa-book-open"></i> Lịch Sử Hình Thành &amp; Phát Triển Dòng Họ</h3>
-          <button class="btn-a btn-red" onclick="openHistoryForm()"><i class="fa-solid fa-plus"></i> Thêm mốc lịch sử</button>
+          <button class="btn-a btn-red edit-only" onclick="openHistoryForm()"><i class="fa-solid fa-plus"></i> Thêm mốc lịch sử</button>
         </div>
         <div id="historyTimeline" class="history-timeline"></div>
       </div>
@@ -1561,7 +1676,7 @@
               <h3 style="font-family:'Noto Serif',serif; color:var(--red-son); margin:0;"><i class="fa-solid fa-award" style="color:#C49A45;"></i> Quản Lý Bảng Vàng Khuyến Học &amp; Vinh Danh</h3>
               <div style="font-size:12.5px; color:var(--ink-muted); margin-top:2px;">Thủ Quỹ ghi danh, cập nhật hoặc xóa tên con cháu đỗ đạt, mừng thọ, công đức (hiển thị ngay trang Tổng quan &amp; ghi Nhật ký).</div>
             </div>
-            <button type="button" class="btn-a btn-red" onclick="openHonorModal()"><i class="fa-solid fa-plus"></i> Thêm Bảng Vàng</button>
+            <button type="button" class="btn-a btn-red edit-only" onclick="openHonorModal()"><i class="fa-solid fa-plus"></i> Thêm Bảng Vàng</button>
           </div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <span id="moreHonorCount" style="font-size:12.5px; color:var(--ink-muted); font-weight:600;"></span>
@@ -2388,7 +2503,7 @@ window.__SHRINE_ART_URI__ = './assets/art_17.webp';
  * Sau khi triển khai file Code_API.gs trên Google Apps Script,
  * dán đường dẫn Web App (kết thúc bằng /exec) vào giữa dấu nháy kép bên dưới:
  */
-window.APP_VERSION = "v16.0.18"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
+window.APP_VERSION = "v16.0.21"; // [UPDATED] v12.1 // [UPDATED] v11.18 Phả Đồ thiết kế mới: dây bo cong mỗi anh em 1 màu + thước ĐỜI + chú thích màu // [UPDATED] v11.17 Màu chỉ nối theo từng chi/nhánh anh em + tách cao độ chống chồng lấn // [UPDATED] v11.16 Sửa ảnh Cụ Tổ GAS + cân đều ô chị em Đời 5 + dây nối hoa sen mảnh đẹp // [UPDATED] v11.15 Sửa ô lá tầng trên nhỏ/xa & mũi tên lơ lửng Print Studio // [UPDATED] v11.14 Gắn 2 hoành phi chạm sen & rồng tách nền thật // [UPDATED] v11.13 Hoa sen hồng giống mô phỏng + cân đối PC/mobile // [UPDATED] v11.12 Từ Đường Hoa Sen + 4 Modal + Tổng quan tích hợp Đầu Đinh // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] // [UPDATED] Nguồn phiên bản duy nhất cho toàn bộ giao diện
 // [UPDATED] v14.9-GH: Cấu hình API & Cầu nối Google Apps Script chuẩn GitHub Pages
 window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMSRaElt9MiHDk6icXEgHtgrm9JO3FyMnKjRvTeStb_ftrkOxVfjuq/exec";
 (function initGithubGasBridge_() {
@@ -4246,7 +4361,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
               <div class="bv-name">${esc(item.hoTen)}</div>
               <div class="bv-gen">${esc([item.doi, item.nam ? ('Năm ' + item.nam) : ''].filter(Boolean).join(' • '))}</div>
               <div class="bv-desc">${esc(item.thanhTich)}</div>
-              <div class="bv-card-tools">
+              <div class="bv-card-tools edit-only">
                 <button type="button" class="btn-a" style="min-height:28px;padding:2px 8px;font-size:11.5px;" onclick="openHonorModal('${esc(item.id)}')"><i class="fa-solid fa-pen"></i> Sửa</button>
                 <button type="button" class="btn-a" style="min-height:28px;padding:2px 8px;font-size:11.5px;color:#B91C1C;" onclick="deleteHonor('${esc(item.id)}','${esc(item.hoTen)}')"><i class="fa-solid fa-trash"></i></button>
               </div>
@@ -4345,7 +4460,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
         <div class="history-card">
           <div class="history-card-head">
             <span class="history-era">${esc(item.giaiDoan || 'Tư liệu')}</span>
-            <div style="display:flex; gap:6px;">
+            <div class="edit-only" style="display:flex; gap:6px;">
               <button class="btn-a" style="min-height:30px;padding:3px 9px;font-size:12px;" onclick="openHistoryForm('${esc(item.id)}')"><i class="fa-solid fa-pen"></i> Sửa</button>
               <button class="btn-a" style="min-height:30px;padding:3px 9px;font-size:12px;color:#B91C1C;" onclick="confirmDeleteHistory('${esc(item.id)}')"><i class="fa-solid fa-trash"></i></button>
             </div>
@@ -5614,7 +5729,7 @@ window.PHADO_API_URL = "https://script.google.com/macros/s/AKfycbz56jNX04rhuEHMS
           <td><span class="badge-pill ${loai==='Đinh chính'?'badge-chi':'badge-wait'}">${loai}</span></td>
           <td>${paid ? `<span class="badge-pill badge-ok"><i class="fa-solid fa-check"></i> Đã đóng (${fmtVND(paid.soTien)})</span>` : (loai==='Đinh chính' ? '<span class="badge-pill badge-wait">Chưa đóng</span>' : '<span style="color:var(--ink-muted);font-size:12px;">Miễn / Chưa đóng</span>')}</td>
           <td>
-            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <div class="edit-only" style="display:flex; gap:5px; flex-wrap:wrap;">
               ${paid
                 ? `<button class="btn-a" style="min-height:32px;padding:4px 9px;font-size:12px;" onclick="openDinhEditModal('${esc(m.id)}')"><i class="fa-solid fa-pen-to-square"></i> Sửa / Đổi trạng thái</button>`
                 : `<button class="btn-a btn-red" style="min-height:32px;padding:4px 10px;font-size:12px;" onclick="openDinhEditModal('${esc(m.id)}')"><i class="fa-solid fa-coins"></i> Thu / Đánh dấu</button>`}
